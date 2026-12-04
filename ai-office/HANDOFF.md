@@ -100,3 +100,39 @@ Langkah aktivasi yang masih dibutuhkan:
 2. Di Codespace `urban orbit`, jalankan server dari root repo: `node ai-office/server.mjs`.
 3. Buka port 8787 satu kali; setelah itu gunakan tab dashboard yang sama.
 4. Uji tim AI dan tombol render. Jika Codespace menggunakan Node di bawah 22.19, render MP4 akan memberi pesan versi Node yang perlu diperbarui.
+
+
+### Update dashboard satu pintu — lanjutan implementasi
+
+Dashboard utama kini memakai empat tab navigasi: Beranda, Tim AI, Kantor, dan Produksi video; laporan terbaru/semua laporan dapat dibuka dari Beranda. Simulasi kantor dan scene video dimuat di iframe dari server yang sama.
+
+Tambahan yang tersimpan:
+- Server menyajikan `/office.html` dan `/demo/index.html`.
+- API laporan: `GET /api/runs` dan `GET /api/runs/:filename`.
+- API render: `GET /api/video/status`, `POST /api/video/render`, `GET /video/demo`.
+- Tab Produksi video memiliki tombol **Buat MP4 Demo**, status proses, tampilan video, dan tautan simpan ke HP. Server mencoba menjalankan browser ensure lalu HyperFrames render; versi Node di bawah 22.19 ditolak dengan pesan yang jelas.
+- Log render terakhir ditampilkan di dashboard jika proses gagal.
+- `README.md` dan `RENDER-DEMO.md` sudah diperbarui untuk alur satu dashboard.
+- CSS utilitas `.hidden` ditambahkan agar elemen unduh/video tidak tampil sebelum tersedia.
+
+Commit penting:
+- Dashboard awal terpadu: `39e029503e0289983d97af862511083bde8a597d`
+- Routes server: `2cb562f8ad14ed052d25d306899249ad0167c792`
+- Tombol render dashboard: `514aaf11ebdf67f6f43ead8a383274f7bd819ace`
+- Pembersihan route laporan ganda: `0465ce65b852d40ae33f0bb03c30eb9241653db5`
+- CSS dashboard: `26fd3710daff3f0a09294c551d11afbba11d8556`
+- Diagnostik render UI: `896c64b1b8655658162dec05d634a55a2930a282`
+- README: `14d96662ab2aba818d6f411d9c0149fcadc1bffd`
+- Panduan render: `650d62c6000daa74762eda73245834a941b0ba8a`
+
+Status belum teruji runtime:
+- Belum ada bukti server dijalankan dari Codespace.
+- Belum ada bukti dashboard dibuka melalui port 8787.
+- Belum ada bukti API Groq berhasil menjalankan lima tahap.
+- Belum ada MP4 yang dirender/ditonton.
+- Workflow check yang lebih baru belum terkonfirmasi selesai; run sukses terdahulu hanya cek sintaks dan keberadaan file.
+
+Langkah pemilik paling ringkas:
+1. Pastikan Codespaces Secret `GROQ_API_KEY` sudah ditambahkan.
+2. Jalankan satu kali dari terminal root repo di Codespace: `node ai-office/server.mjs`.
+3. Buka port 8787. Gunakan halaman itu untuk semua fitur; tidak perlu pindah-pindah halaman lagi.
