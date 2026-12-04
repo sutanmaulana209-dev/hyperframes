@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INDONESIA LEAGUE — Sistem Kerja Kulkas</title>
+<style>
+:root{--ink:#26323a;--blue:#39bdf2;--orange:#ff914d;--cream:#f2e9d8;--muted:#72808a}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e9e2d5;font-family:Inter,Arial,sans-serif}
+.stage{position:relative;width:720px;height:1280px;margin:auto;overflow:hidden;background:linear-gradient(180deg,#f5eddf 0%,#e9e2d5 62%,#dce3e6 100%);color:var(--ink)}
+@media(max-aspect-ratio:9/16){.stage{transform:scale(calc(100vw / 720));transform-origin:top left}}
+@media(min-aspect-ratio:9/16){.stage{transform:scale(calc(100vh / 1280));transform-origin:top center}}
+.scene{position:absolute;inset:0;opacity:0;animation:sceneFade 45s linear infinite}
+.scene1{animation-name:s1}.scene2{animation-name:s2}.scene3{animation-name:s3}.scene4{animation-name:s4}.scene5{animation-name:s5}.scene6{animation-name:s6}
+@keyframes s1{0%,10.9%{opacity:1}12%,100%{opacity:0}}
+@keyframes s2{0%,10%{opacity:0}12%,26%{opacity:1}28%,100%{opacity:0}}
+@keyframes s3{0%,25%{opacity:0}27%,48%{opacity:1}50%,100%{opacity:0}}
+@keyframes s4{0%,47%{opacity:0}49%,69%{opacity:1}71%,100%{opacity:0}}
+@keyframes s5{0%,68%{opacity:0}70%,88%{opacity:1}90%,100%{opacity:0}}
+@keyframes s6{0%,87%{opacity:0}89%,100%{opacity:1}}
+.head{position:absolute;top:62px;left:54px;right:54px;display:flex;justify-content:space-between;align-items:center;font-size:19px;letter-spacing:2px;font-weight:800}
+.brand{font-size:17px;letter-spacing:2px}.eyebrow{font-size:15px;color:#7a8588;letter-spacing:3px;font-weight:700}
+.title{position:absolute;top:130px;left:54px;right:54px;font-size:47px;line-height:1.08;font-weight:850;letter-spacing:-1.8px}
+.sub{position:absolute;left:54px;right:54px;bottom:105px;min-height:112px;padding:25px 28px;border-radius:22px;background:rgba(255,255,255,.88);box-shadow:0 12px 34px #39434b18;font-size:26px;line-height:1.35;font-weight:650}
+.tag{font-size:16px;letter-spacing:1.5px;color:#60717b;font-weight:800}
+svg{position:absolute;inset:0;width:100%;height:100%}
+.fridge{filter:drop-shadow(0 26px 20px #28323a22)}
+.cold{stroke:var(--blue);stroke-width:9;fill:none;stroke-linecap:round;stroke-dasharray:18 17;animation:flow 1.1s linear infinite}
+.hot{stroke:var(--orange);stroke-width:9;fill:none;stroke-linecap:round;stroke-dasharray:18 17;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-70}}
+.pulse{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+.float{animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-13px)}}
+.camera{animation:push 45s ease-in-out infinite;transform-origin:360px 660px}@keyframes push{0%,10%{transform:scale(1)}28%,48%{transform:scale(1.08)}50%,69%{transform:scale(1.12)}71%,88%{transform:scale(1.03)}90%,100%{transform:scale(1)}}
+.label{font:700 18px Arial;fill:#26323a}.small{font:600 15px Arial;fill:#52636d}.temp{font:800 25px Arial;fill:#188dbd}
+</style></head>
+<body><main class="stage">
+<div class="head"><span class="brand">INDONESIA LEAGUE</span><span class="eyebrow">SAINS DI SEKITAR KITA</span></div>
+<section class="scene scene1"><div class="title">Bagaimana kulkas<br>menjaga makanan<br>tetap dingin?</div>
+<svg viewBox="0 0 720 1280" aria-label="Dapur isometrik dan kulkas">
+<ellipse cx="360" cy="970" rx="250" ry="62" fill="#b9b4aa" opacity=".35"/>
+<g class="float" transform="translate(0 30)">
+<path d="M120 850 360 710 602 850 360 990Z" fill="#e4d6bd"/><path d="M120 850v20l240 140v-20Z" fill="#c5b79f"/><path d="M360 990v20l242-140v-20Z" fill="#b5a58d"/>
+<g class="fridge"><path d="M260 390 410 305 520 368 370 455Z" fill="#f7f8f7" stroke="#89969b" stroke-width="4"/><path d="M260 390v420l110 64V455Z" fill="#d9e0e2" stroke="#89969b" stroke-width="4"/><path d="M370 455v419l150-87V368Z" fill="#eef1ef" stroke="#89969b" stroke-width="4"/><path d="M380 474v180l125-72V402Z" fill="#e3e8e7"/><path d="M380 670v185l125-73V598Z" fill="#dce3e2"/><path d="M352 510v110" stroke="#87969c" stroke-width="8" stroke-linecap="round"/><path d="M352 690v110" stroke="#87969c" stroke-width="8" stroke-linecap="round"/></g>
+<path d="M165 690 220 658 220 790 165 822Z" fill="#b7a88f"/><path d="M165 690 220 658 274 689 219 721Z" fill="#d8c8ac"/><path d="M165 690v132l54 31V721Z" fill="#c9b99e"/>
+</g><text x="360" y="1070" text-anchor="middle" class="small">Sistem pendingin bekerja dalam satu siklus</text></svg></section>
+<section class="scene scene2"><div class="title">Mari lihat apa yang<br>terjadi di dalamnya.</div><svg viewBox="0 0 720 1280"><g class="camera">
+<g class="fridge"><path d="M230 360 400 262 535 340 365 440Z" fill="#e8eeee" stroke="#72828a" stroke-width="5"/><path d="M230 360v520l135 78V440Z" fill="#c9d5d8" fill-opacity=".42" stroke="#72828a" stroke-width="5"/><path d="M365 440v518l170-98V340Z" fill="#f9ffff" fill-opacity=".25" stroke="#72828a" stroke-width="5"/>
+<path d="M248 460 365 526 518 438M248 575 365 641 518 553M248 690 365 756 518 668" stroke="#a5b4b8" stroke-width="6" fill="none"/>
+<path d="M252 466 360 528 510 442" stroke="#fff" stroke-width="5" opacity=".8"/>
+<g fill="#f5b66c"><rect x="285" y="487" width="38" height="38" rx="7"/><rect x="402" y="548" width="38" height="38" rx="7"/></g><g fill="#8dc77b"><circle cx="325" cy="602" r="17"/><circle cx="457" cy="624" r="19"/></g>
+<path d="M248 730 365 797 518 709" stroke="#83949b" stroke-width="7" fill="none"/></g>
+<path d="M480 420v270q0 20-20 20H390" class="cold"/>
+</g><text x="360" y="1010" text-anchor="middle" class="label">Kabinet transparan • rak • evaporator</text></svg></section>
+<section class="scene scene3"><div class="title">1. Panas diserap<br>dari dalam kulkas</div><svg viewBox="0 0 720 1280"><g class="camera">
+<path d="M235 420 365 495 515 410V835L365 920 235 845Z" fill="#eaf5f8" fill-opacity=".45" stroke="#73838b" stroke-width="5"/>
+<path d="M260 520 365 580 490 508M260 640 365 700 490 628M260 760 365 820 490 748" stroke="#b3c5cc" stroke-width="7" fill="none"/>
+<path d="M278 488v285q0 20 20 30l64 37 111-64" class="cold"/>
+<path d="M320 560q-35 45 0 90M405 620q35 45 0 90M330 760q-35 45 0 90" stroke="#39bdf2" stroke-width="5" fill="none" class="pulse"/>
+<rect x="75" y="510" width="150" height="72" rx="15" fill="#d7f3ff"/><text x="150" y="555" text-anchor="middle" class="temp">4°C</text>
+<path d="M225 548 280 565" stroke="#39bdf2" stroke-width="3"/>
+<text x="360" y="1000" text-anchor="middle" class="label">EVAPORATOR • MENYERAP PANAS</text>
+</g></svg></section>
+<section class="scene scene4"><div class="title">2. Panas dilepas<br>ke udara luar</div><svg viewBox="0 0 720 1280"><g class="camera">
+<path d="M300 500 450 415 550 473 400 558Z" fill="#e0e5e6" stroke="#77868d" stroke-width="5"/><path d="M400 558v300l150-87V473Z" fill="#c8d2d5" stroke="#77868d" stroke-width="5"/>
+<path d="M420 590q95-60 110-32v195q-15-27-110 32Z" fill="none" stroke="#ff914d" stroke-width="10"/>
+<path d="M420 590q95-60 110-32v195q-15-27-110 32Z" class="hot"/>
+<rect x="75" y="510" width="160" height="72" rx="15" fill="#ffe6d6"/><text x="155" y="555" text-anchor="middle" class="temp" style="fill:#e27632">45°C</text>
+<path d="M235 548 420 590" stroke="#ff914d" stroke-width="3"/>
+<text x="360" y="1000" text-anchor="middle" class="label">KONDENSOR • MELEPASKAN PANAS</text>
+<g class="pulse" stroke="#ff914d" stroke-width="5" fill="none"><path d="M550 540q50-30 65 0M550 620q50-30 65 0M550 700q50-30 65 0"/></g>
+</g></svg></section>
+<section class="scene scene5"><div class="title">3. Refrigeran berputar<br>dalam siklus tertutup</div><svg viewBox="0 0 720 1280"><g class="camera">
+<path d="M220 470 360 390 520 480 380 560Z" fill="#f3f5f3" stroke="#829097" stroke-width="4"/><path d="M220 470v330l160 92V560Z" fill="#e3eaeb" fill-opacity=".35" stroke="#829097" stroke-width="4"/><path d="M380 560v332l140-82V480Z" fill="#e9eeee" fill-opacity=".3" stroke="#829097" stroke-width="4"/>
+<path d="M260 500 260 720 380 790 485 730 485 525 380 585Z" class="cold"/>
+<path d="M485 730 550 770 550 430 520 410 520 700 380 790 260 720" class="hot"/>
+<circle cx="260" cy="500" r="13" fill="#39bdf2"/><circle cx="550" cy="770" r="13" fill="#ff914d"/>
+<text x="360" y="1000" text-anchor="middle" class="label">KOMPRESOR • KONDENSOR • KATUP • EVAPORATOR</text>
+</g></svg></section>
+<section class="scene scene6"><div class="title">Begitulah cara kulkas<br>menjaga suhu tetap rendah.</div><svg viewBox="0 0 720 1280"><g class="float">
+<path d="M235 430 390 340 520 415 365 505Z" fill="#f7f8f7" stroke="#829097" stroke-width="5"/><path d="M235 430v430l130 75V505Z" fill="#d8e0e2" stroke="#829097" stroke-width="5"/><path d="M365 505v430l155-90V415Z" fill="#f0f3f2" stroke="#829097" stroke-width="5"/><path d="M380 560v105" stroke="#87969c" stroke-width="8" stroke-linecap="round"/>
+</g><text x="360" y="1030" text-anchor="middle" class="brand" font-size="26">INDONESIA LEAGUE</text><text x="360" y="1070" text-anchor="middle" class="small">Belajar memahami cara kerja benda di sekitar kita</text></svg></section>
+<div class="sub" id="subtitle">Pernah bertanya, bagaimana kulkas bisa membuat bagian dalamnya tetap dingin?</div>
+<script>
+const lines=[
+[0,5,"Pernah bertanya, bagaimana kulkas bisa membuat bagian dalamnya tetap dingin?"],
+[5,12,"Di balik pintunya, ada rangkaian komponen yang bekerja sebagai satu sistem."],
+[12,22,"Evaporator menyerap panas dari udara dan makanan di dalam kulkas."],
+[22,32,"Panas dibawa ke bagian luar, lalu dilepaskan melalui kondensor."],
+[32,40,"Refrigeran terus bersirkulasi dalam siklus pendinginan tertutup."],
+[40,45,"Itulah cara kerja kulkas. Ikuti INDONESIA LEAGUE untuk penjelasan sains lainnya."]
+];
+function update(t){const s=lines.find(x=>t>=x[0]&&t<x[1])||lines[5];document.getElementById('subtitle').textContent=s[2]}
+window.updateKulkasFrame=update;update(0);
+</script>
+</main></body></html>
