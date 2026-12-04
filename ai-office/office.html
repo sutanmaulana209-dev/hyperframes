@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kantor AI — Indonesia League</title>
+<style>
+:root{color-scheme:dark;--ink:#eaf1ff;--muted:#9eacc7;--panel:#17233a;--line:#31425f;--accent:#62d6c5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#263c5d,#101827 65%);color:var(--ink);font:14px/1.5 system-ui, sans-serif}
+header{padding:18px clamp(16px,4vw,36px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid #ffffff18}
+h1{font-size:clamp(20px,3vw,30px);margin:0}header p{margin:3px 0 0;color:var(--muted)}.live{color:#8ff0d8;font-weight:700}
+main{max-width:1200px;margin:auto;padding:20px clamp(12px,3vw,28px) 36px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}button{background:#243653;color:var(--ink);border:1px solid #486181;border-radius:10px;padding:9px 14px;font:inherit;cursor:pointer}button:hover,button.active{background:#27665f;border-color:#62d6c5}
+.scene{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#1d304a,#142137);min-height:480px;padding:20px}
+.skyline{position:absolute;inset:0;opacity:.22;background:linear-gradient(90deg,transparent 49%,#9cc5e8 50%,transparent 51%),linear-gradient(#9cc5e8 1px,transparent 1px);background-size:100% 100%,100% 52px;mask-image:linear-gradient(#000,transparent)}
+.floor{position:absolute;left:5%;right:5%;bottom:24px;height:66%;transform:perspective(650px) rotateX(53deg);transform-origin:bottom;border:2px solid #59718d;background:repeating-linear-gradient(0deg,#293f59 0 48px,#314a66 49px 51px),repeating-linear-gradient(90deg,transparent 0 48px,#59718d 49px 51px);box-shadow:0 25px 45px #0008}
+.zone{position:absolute;border:1px solid #7890ac;border-radius:12px;background:#1c3048e8;padding:10px 12px;box-shadow:0 8px 20px #0005;min-width:135px}
+.zone b{display:block;font-size:13px}.zone small{color:#aebed2}.research{left:5%;top:8%}.script{left:38%;top:8%}.studio{right:5%;top:8%}.edit{left:17%;bottom:13%}.publish{right:17%;bottom:13%}.cafe{left:43%;bottom:4%;background:#26483f}
+.desk{height:10px;background:#8a684e;border-radius:4px;margin:9px 0 3px;box-shadow:0 5px 0 #4c3c36}.monitor{display:inline-block;width:25px;height:18px;background:#5bc4c1;border:3px solid #24334b;border-radius:3px;margin-right:5px}
+.person{position:absolute;width:28px;height:48px;z-index:4;animation:walk 12s linear infinite;filter:drop-shadow(0 5px 3px #0008)}
+.person:before{content:"";position:absolute;left:7px;top:0;width:15px;height:15px;border-radius:50%;background:var(--skin,#e9bd91);box-shadow:inset -3px -2px #0002}
+.person:after{content:"";position:absolute;left:4px;top:15px;width:22px;height:23px;border-radius:8px 8px 5px 5px;background:var(--shirt,#57b7ae);box-shadow:-4px 20px 0 -2px #26354c,5px 20px 0 -2px #26354c}
+.p1{left:8%;top:54%;--shirt:#e3a34f;animation-delay:-2s}.p2{left:32%;top:63%;--shirt:#5c91dc;animation-delay:-7s}.p3{left:58%;top:55%;--shirt:#bd83df;animation-delay:-4s}.p4{left:83%;top:65%;--shirt:#65b98b;animation-delay:-10s}
+@keyframes walk{0%{transform:translate(0,0)}25%{transform:translate(100px,-25px)}50%{transform:translate(220px,12px)}75%{transform:translate(95px,30px)}100%{transform:translate(0,0)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.stat,.panel{background:#17243a;border:1px solid var(--line);border-radius:13px;padding:13px}.stat strong{display:block;font-size:22px}.stat span,.muted{color:var(--muted)}
+.lower{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}.panel h2{font-size:16px;margin:0 0 9px}.task{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #ffffff12}.tag{color:#9be6d7;font-size:12px}
+.paused .person{animation-play-state:paused}
+@media(max-width:700px){.scene{min-height:560px}.zone{min-width:112px;padding:8px;font-size:12px}.research{left:3%;top:5%}.script{left:38%;top:5%}.studio{right:3%;top:5%}.edit{left:4%;bottom:17%}.publish{right:4%;bottom:17%}.cafe{left:37%;bottom:5%}.stats{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.floor{left:2%;right:2%}}
+</style></head>
+<body>
+<header><div><h1>🏢 Kantor AI — Indonesia League</h1><p>Simulasi ruang kerja tim produksi YouTube</p></div><div class="live">● SIMULASI AKTIF</div></header>
+<main>
+<div class="toolbar"><button id="pause">⏸ Jeda aktivitas</button><button id="speed">Kecepatan: Normal</button><button id="tour">▶ Tur divisi</button></div>
+<section class="scene" id="scene" aria-label="Simulasi kantor animasi">
+<div class="skyline"></div><div class="floor"></div>
+<div class="zone research"><b>🔎 Riset & Fakta</b><small>Peneliti topik</small><div class="desk"><i class="monitor"></i></div></div>
+<div class="zone script"><b>✍️ Penulis Naskah</b><small>Hook · narasi · storyboard</small><div class="desk"><i class="monitor"></i></div></div>
+<div class="zone studio"><b>🎬 Studio Produksi</b><small>Visual · animasi · suara</small><div class="desk"><i class="monitor"></i></div></div>
+<div class="zone edit"><b>🖥️ Editing & QC</b><small>Subtitle · cek kualitas</small><div class="desk"><i class="monitor"></i></div></div>
+<div class="zone publish"><b>📈 Strategi YouTube</b><small>Judul · thumbnail · analitik</small><div class="desk"><i class="monitor"></i></div></div>
+<div class="zone cafe"><b>☕ Kantin & Lounge</b><small>Istirahat dan diskusi tim</small></div>
+<div class="person p1" title="Staf riset"></div><div class="person p2" title="Penulis"></div><div class="person p3" title="Animator"></div><div class="person p4" title="Editor"></div>
+</section>
+<section class="stats"><div class="stat"><strong>6</strong><span>Divisi kerja</span></div><div class="stat"><strong>4</strong><span>Karakter bergerak</span></div><div class="stat"><strong>1</strong><span>Studio animasi</span></div><div class="stat"><strong>0</strong><span>Publikasi tanpa izin</span></div></section>
+<section class="lower">
+<div class="panel"><h2>Alur produksi</h2>
+<div class="task"><span>01 · Riset topik & cek fakta</span><span class="tag">Riset</span></div>
+<div class="task"><span>02 · Naskah, hook & storyboard</span><span class="tag">Naskah</span></div>
+<div class="task"><span>03 · Produksi visual dan audio</span><span class="tag">Studio</span></div>
+<div class="task"><span>04 · Editing, subtitle & QC</span><span class="tag">Editor</span></div>
+<div class="task"><span>05 · Paket YouTube & evaluasi</span><span class="tag">Strategi</span></div></div>
+<div class="panel"><h2 id="tourTitle">Selamat datang, Bos!</h2><p id="tourText" class="muted">Ini prototipe simulasi visual. Karakter bergerak otomatis di antara area kantor. Tombol tur akan memperkenalkan fungsi setiap divisi.</p><p class="muted">Catatan: simulasi ini belum menjalankan agen AI sungguhan atau merender video MP4.</p></div>
+</section></main>
+<script>
+const scene=document.querySelector('#scene'),pause=document.querySelector('#pause'),speed=document.querySelector('#speed');
+let paused=false,fast=false,tourIndex=0;
+pause.addEventListener('click',()=>{paused=!paused;scene.classList.toggle('paused',paused);pause.textContent=paused?'▶ Lanjutkan aktivitas':'⏸ Jeda aktivitas'});
+speed.addEventListener('click',()=>{fast=!fast;document.documentElement.style.setProperty('--walk-duration',fast?'6s':'12s');document.querySelectorAll('.person').forEach(p=>p.style.animationDuration=fast?'6s':'12s');speed.textContent='Kecepatan: '+(fast?'Cepat':'Normal')});
+const stops=[['Tim Riset & Fakta','Mencari topik yang sesuai dengan kanal, memeriksa sumber, dan menjaga akurasi.'],['Tim Penulis','Mengubah riset menjadi hook, naskah narasi, dan storyboard yang siap diproduksi.'],['Studio Produksi','Menyiapkan ilustrasi, animasi, musik, efek suara, dan narasi.'],['Editing & Quality Control','Menyatukan adegan, membuat subtitle, lalu memeriksa kualitas sebelum diserahkan.'],['Strategi YouTube','Menyiapkan judul, deskripsi, thumbnail, dan membaca performa video.'],['Kantin & Lounge','Tempat tim beristirahat dan bertukar ide agar ritme kerja tetap sehat.']];
+document.querySelector('#tour').addEventListener('click',()=>{const s=stops[tourIndex%stops.length];document.querySelector('#tourTitle').textContent=s[0];document.querySelector('#tourText').textContent=s[1];tourIndex++});
+</script></body></html>
