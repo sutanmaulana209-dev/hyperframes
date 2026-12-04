@@ -118,6 +118,97 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/agents.html" || url.pathname === "/office.html" || url.pathname === "/demo/index.html")) {
+    try {
+      const relative = url.pathname === "/office.html" ? "office.html" : url.pathname === "/demo/index.html" ? "demo/index.html" : "agents.html";
+      const html = await readFile(join(ROOT, relative), "utf8");
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }).end(html);
+    } catch {
+      send(res, 500, { error: "Berkas dashboard atau scene tidak ditemukan." });
+    }
+    return;
+  }
+
+  if (req.method === "GET" && url.pathname === "/api/runs") {
+    try {
+      const files = await readdir(join(ROOT, "runs"));
+      const runs = await Promise.all(files.filter(name => /^[0-9TZ-]+-[a-z0-9-]+\\.md$/.test(name)).map(async filename => {
+        const content = await readFile(join(ROOT, "runs", filename), "utf8");
+        const topic = content.match(/\\*\\*Topik:\\*\\* (.+)/)?.[1] || filename;
+        return { filename, topic };
+      }));
+      runs.sort((a, b) => b.filename.localeCompare(a.filename));
+      send(res, 200, { runs });
+    } catch {
+      send(res, 200, { runs: [] });
+    }
+    return;
+  }
+
+  if (req.method === "GET" && url.pathname.startsWith("/api/runs/")) {
+    const filename = decodeURIComponent(url.pathname.slice("/api/runs/".length));
+    if (!/^[0-9TZ-]+-[a-z0-9-]+\\.md$/.test(filename)) {
+      send(res, 400, { error: "Nama laporan tidak valid." });
+      return;
+    }
+    try {
+      const content = await readFile(join(ROOT, "runs", filename), "utf8");
+      res.writeHead(200, { "content-type": "text/markdown; charset=utf-8", "content-disposition": `inline; filename="${filename}"` }).end(content);
+    } catch {
+      send(res, 404, { error: "Laporan tidak ditemukan." });
+    }
+    return;
+  }
+
+  if (req.method === "GET" && url.pathname === "/api/video/status") {
+    let ready = false;
+    try { await readFile(DEMO_OUTPUT); ready = true; } catch {}
+    send(res, 200, { ...renderState, ready, url: ready ? "/video/demo" : null });
+    return;
+  }
+
+  if (req.method === "GET" && url.pathname === "/video/demo") {
+    try {
+      const video = await readFile(DEMO_OUTPUT);
+      res.writeHead(200, { "content-type": "video/mp4", "content-length": video.length, "cache-control": "no-store" }).end(video);
+    } catch {
+      send(res, 404, { error: "MP4 demo belum tersedia." });
+    }
+    return;
+  }
+
+  if (req.method === "POST" && url.pathname === "/api/video/render") {
+    if (renderState.status === "running") {
+      send(res, 409, { error: "Render sedang berjalan." });
+      return;
+    }
+    const [major, minor] = process.versions.node.split(".").map(Number);
+    if (major < 22 || (major === 22 && minor < 19)) {
+      send(res, 503, { error: "Render HyperFrames memerlukan Node.js 22.19 atau lebih baru." });
+      return;
+    }
+    renderState = { status: "running", message: "Menyiapkan browser HyperFrames dan merender MP4…", updatedAt: new Date().toISOString(), log: "" };
+    send(res, 202, { status: renderState.status, message: renderState.message });
+    const run = (args) => new Promise((resolve, reject) => {
+      const child = spawn("npx", args, { cwd: REPO_ROOT, env: process.env, stdio: ["ignore", "pipe", "pipe"] });
+      child.stdout.on("data", chunk => { renderState.log = (renderState.log + chunk.toString()).slice(-10000); });
+      child.stderr.on("data", chunk => { renderState.log = (renderState.log + chunk.toString()).slice(-10000); });
+      child.on("error", reject);
+      child.on("close", code => code === 0 ? resolve() : reject(new Error("HyperFrames keluar dengan kode " + code)));
+    });
+    (async () => {
+      try {
+        await run(["hyperframes", "browser", "ensure"]);
+        await run(["hyperframes", "render", "-c", "ai-office/demo/index.html", "-o", "ai-office/demo/kantor-ai-demo.mp4"]);
+        await readFile(DEMO_OUTPUT);
+        renderState = { ...renderState, status: "success", message: "MP4 demo berhasil dibuat.", updatedAt: new Date().toISOString() };
+      } catch (error) {
+        renderState = { ...renderState, status: "failed", message: error instanceof Error ? error.message : "Render gagal.", updatedAt: new Date().toISOString() };
+      }
+    })();
+    return;
+  }
+
   if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/agents.html")) {
     try {
       const html = await readFile(join(ROOT, "agents.html"), "utf8");
