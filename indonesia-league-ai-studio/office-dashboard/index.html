@@ -32,6 +32,37 @@ button{border:1px solid var(--line);background:#1b2b42;color:var(--text);padding
 .notice{margin-top:14px;padding:12px;border-radius:12px;background:#1d2b3d;border:1px solid #40536c;color:#b8c8dc;font-size:11px}
 @media(max-width:850px){main{padding:14px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.floor{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}.room,.room.atlas,.room.mecha,.room.eco,.room.fact,.room.story,.room.pixel,.room.growth,.room.content,.room.meeting,.room.cafe,.room.lounge{grid-column:auto;min-height:115px}.room.atlas,.room.content,.room.lounge{grid-column:span 2}.bottom{grid-template-columns:1fr}.welcome{align-items:start;flex-direction:column}}
 @media(max-width:420px){header{padding:12px}.brand h1{font-size:13px}.demo{font-size:9px}.floor{gap:7px;padding:7px}.room{padding:8px}.stats{gap:8px}.stat{padding:11px}.stat strong{font-size:21px}}
+
+/* Cozy studio refresh + brick-toy minifigure avatars */
+:root{--bg:#101827;--panel:#1b2a3b;--panel2:#24384d;--line:#40546a;--muted:#bdcbd8;--text:#fff8ec;--cyan:#77e0d2;--gold:#ffd27a;--green:#8be0a6}
+body{background:radial-gradient(ellipse at 12% 0%,#3b5266 0,transparent 40%),radial-gradient(ellipse at 92% 16%,#594536 0,transparent 34%),#101827}
+.stat,.panel{background:linear-gradient(145deg,#25394b,#19283a);border-color:#4a6075}
+.floor{background:linear-gradient(135deg,#314a5a,#1e3548);border-color:#607487;box-shadow:inset 0 0 0 5px #192d3d}
+.room{background:linear-gradient(145deg,#3b5669,#263e52);border-color:#627c8e;box-shadow:inset 0 -6px 0 #192d3d,0 5px 12px #07111b55}
+.room:before{content:"";position:absolute;right:9px;top:9px;width:28px;height:18px;border:3px solid #9ab7c3;border-radius:4px;background:linear-gradient(135deg,#a9e3e8 0 48%,#5d9ba8 49%);opacity:.72}
+.room.cafe{background:linear-gradient(145deg,#705747,#473b39)}.room.lounge{background:linear-gradient(145deg,#55536d,#343c59)}
+.room.mecha{background:linear-gradient(145deg,#46566b,#2b4055)}.room.eco{background:linear-gradient(145deg,#426653,#29483e)}
+.room.fact{background:linear-gradient(145deg,#4d5c6c,#2c4054)}.room.story{background:linear-gradient(145deg,#66536c,#403950)}
+.room.pixel{background:linear-gradient(145deg,#465b79,#2b3e5e)}.room.growth{background:linear-gradient(145deg,#5b674f,#394b40)}
+.room.content{background:linear-gradient(145deg,#6a6045,#444432)}.room.atlas{background:linear-gradient(145deg,#466576,#2b4356)}
+.room h4,.room .sub,.room .people{position:relative;z-index:1}
+.person{display:none}
+.minifig{--suit:#2788bf;display:inline-flex;position:relative;width:30px;height:48px;align-items:center;justify-content:flex-start;flex-direction:column;vertical-align:bottom;filter:drop-shadow(0 3px 2px #07111b88);transition:transform .2s}
+.minifig .head{position:relative;display:block;width:19px;height:18px;margin-top:1px;border-radius:7px 7px 6px 6px;background:linear-gradient(135deg,#ffe58a,#e9a83e);border:1px solid #bd812f;z-index:2}
+.minifig .head:before{content:"";position:absolute;left:3px;top:-4px;width:11px;height:5px;border-radius:4px 4px 2px 2px;background:#e7bd58;border:1px solid #bd812f}
+.minifig .head:after{content:"•  •";position:absolute;left:3px;top:5px;font-size:7px;letter-spacing:1px;color:#48352a;white-space:nowrap}
+.minifig .torso{display:block;width:24px;height:15px;margin-top:-1px;border-radius:5px 5px 3px 3px;background:linear-gradient(90deg,color-mix(in srgb,var(--suit),#fff 18%),var(--suit) 45%,color-mix(in srgb,var(--suit),#000 15%));border:1px solid #132a3c;position:relative;z-index:1}
+.minifig .torso:before,.minifig .torso:after{content:"";position:absolute;top:2px;width:5px;height:13px;border-radius:4px;background:#e8b34c;border:1px solid #bd812f}
+.minifig .torso:before{left:-5px;transform:rotate(9deg)}.minifig .torso:after{right:-5px;transform:rotate(-9deg)}
+.minifig .legs{display:block;width:19px;height:13px;margin-top:-1px;background:linear-gradient(90deg,#25354b 0 46%,#142438 47% 53%,#25354b 54%);border-radius:2px 2px 4px 4px;border:1px solid #101d2c}
+.minifig:after{content:"";position:absolute;right:-1px;bottom:8px;width:7px;height:7px;border:2px solid #18283e;border-radius:50%;background:var(--green);z-index:3}
+.minifig.rest:after{background:var(--gold)}.minifig.idle:after{background:#aab8c9}.minifig.queued{animation:bob 1.1s ease-in-out infinite}.minifig.queued:after{background:#65b9ff}
+.minifig.blue{--suit:#2788bf}.minifig.red{--suit:#d85b55}.minifig.green{--suit:#47966b}.minifig.purple{--suit:#9271bd}.minifig.orange{--suit:#d88b3f}.minifig.teal{--suit:#279b9b}.minifig.yellow{--suit:#d6b84b}.minifig.pink{--suit:#c86d99}
+.people{align-items:flex-end;gap:9px!important;margin-top:9px!important;min-height:52px}
+.team{background:#25394d}.task-card{background:#25394d}.notice{background:#26394b;border-color:#536b7e;color:#d4e1e9}
+.demo{background:#574522;color:#ffe4a6}
+@media(max-width:600px){.minifig{transform:scale(.9);transform-origin:bottom left}}
+
 </style>
 </head>
 <body>
@@ -47,18 +78,18 @@ button{border:1px solid var(--line);background:#1b2b42;color:var(--text);padding
 <div class="grid">
 <section class="panel"><div class="panel-head"><h3>🏢 Denah kantor interaktif</h3><span class="muted">Pilih ruangan untuk melihat tim</span></div>
 <div class="floor" id="floor">
-<div class="room atlas" data-team="ATLAS"><h4>🎛️ COMMAND CENTER · ATLAS</h4><div class="sub">Briefing · koordinasi · persetujuan</div><div class="people"><span class="person">🤖</span></div></div>
-<div class="room mecha" data-team="MECHAVISION"><h4>⚙️ MECHAVISION</h4><div class="sub">Mekanisme benda</div><div class="people"><span class="person">🧑‍🔬</span><span class="person">👩‍🔬</span></div></div>
-<div class="room eco" data-team="ECOGENESIS"><h4>🌿 ECOGENESIS</h4><div class="sub">Alam & lingkungan</div><div class="people"><span class="person rest">🌱</span></div></div>
-<div class="room fact" data-team="FACTFORGE"><h4>🔎 FACTFORGE</h4><div class="sub">Riset & pemeriksaan fakta</div><div class="people"><span class="person">🕵️</span><span class="person">📚</span></div></div>
-<div class="room story" data-team="STORYPULSE"><h4>✍️ STORYPULSE</h4><div class="sub">Naskah & storyboard</div><div class="people"><span class="person">📝</span></div></div>
-<div class="room pixel" data-team="PIXELFORGE"><h4>🎬 PIXELFORGE</h4><div class="sub">Studio animasi</div><div class="people"><span class="person idle">🎨</span><span class="person idle">🖥️</span></div></div>
-<div class="room growth" data-team="GROWTHCORE"><h4>📈 GROWTHCORE</h4><div class="sub">Analitik YouTube</div><div class="people"><span class="person">📊</span></div></div>
-<div class="room content" data-team="CONTENTLAB"><h4>💡 CONTENTLAB</h4><div class="sub">Ide baru · seri lanjutan · katalog video lama</div><div class="people"><span class="person">💭</span><span class="person">🎥</span></div></div>
-<div class="room meeting" data-team="MEETING"><h4>🤝 RUANG RAPAT</h4><div class="sub">Diskusi & review bersama</div><div class="people"><span class="person idle">🪑</span></div></div>
-<div class="room cafe" data-team="CAFE"><h4>☕ KANTIN</h4><div class="sub">Makan · minum · rehat</div><div class="people"><span class="person rest">☕</span></div></div>
-<div class="room lounge" data-team="LOUNGE"><h4>🛋️ RUANG SANTAI</h4><div class="sub">Sofa · tanaman · tempat melepas penat</div><div class="people"><span class="person rest">🌴</span></div></div>
-</div><div class="notice" id="roomInfo">Pilih salah satu ruangan untuk melihat keterangan. Ikon karakter pada versi ini hanya ilustrasi DEMO, bukan bukti agen sedang bekerja.</div>
+<div class="room atlas" data-team="ATLAS"><h4>🎛️ COMMAND CENTER · ATLAS</h4><div class="sub">Briefing · koordinasi · persetujuan</div><div class="people"><span class="minifig blue"><i class="head"></i><i class="torso"></i><i class="legs"></i></span></div></div>
+<div class="room mecha" data-team="MECHAVISION"><h4>⚙️ MECHAVISION</h4><div class="sub">Mekanisme benda</div><div class="people"><span class="minifig teal"><i class="head"></i><i class="torso"></i><i class="legs"></i></span><span class="minifig pink"><i class="head"></i><i class="torso"></i><i class="legs"></i></span></div></div>
+<div class="room eco" data-team="ECOGENESIS"><h4>🌿 ECOGENESIS</h4><div class="sub">Alam & lingkungan</div><div class="people"><span class="minifig green rest"><i class="head"></i><i class="torso"></i><i class="legs"></i></span></div></div>
+<div class="room fact" data-team="FACTFORGE"><h4>🔎 FACTFORGE</h4><div class="sub">Riset & pemeriksaan fakta</div><div class="people"><span class="minifig orange"><i class="head"></i><i class="torso"></i><i class="legs"></i></span><span class="minifig purple"><i class="head"></i><i class="torso"></i><i class="legs"></i></span></div></div>
+<div class="room story" data-team="STORYPULSE"><h4>✍️ STORYPULSE</h4><div class="sub">Naskah & storyboard</div><div class="people"><span class="minifig pink"><i class="head"></i><i class="torso"></i><i class="legs"></i></span></div></div>
+<div class="room pixel" data-team="PIXELFORGE"><h4>🎬 PIXELFORGE</h4><div class="sub">Studio animasi</div><div class="people"><span class="minifig purple idle"><i class="head"></i><i class="torso"></i><i class="legs"></i></span><span class="minifig blue idle"><i class="head"></i><i class="torso"></i><i class="legs"></i></span></div></div>
+<div class="room growth" data-team="GROWTHCORE"><h4>📈 GROWTHCORE</h4><div class="sub">Analitik YouTube</div><div class="people"><span class="minifig yellow"><i class="head"></i><i class="torso"></i><i class="legs"></i></span></div></div>
+<div class="room content" data-team="CONTENTLAB"><h4>💡 CONTENTLAB</h4><div class="sub">Ide baru · seri lanjutan · katalog video lama</div><div class="people"><span class="minifig orange"><i class="head"></i><i class="torso"></i><i class="legs"></i></span><span class="minifig teal"><i class="head"></i><i class="torso"></i><i class="legs"></i></span></div></div>
+<div class="room meeting" data-team="MEETING"><h4>🤝 RUANG RAPAT</h4><div class="sub">Diskusi & review bersama</div><div class="people"><span class="minifig blue idle"><i class="head"></i><i class="torso"></i><i class="legs"></i></span></div></div>
+<div class="room cafe" data-team="CAFE"><h4>☕ KANTIN</h4><div class="sub">Makan · minum · rehat</div><div class="people"><span class="minifig orange rest"><i class="head"></i><i class="torso"></i><i class="legs"></i></span></div></div>
+<div class="room lounge" data-team="LOUNGE"><h4>🛋️ RUANG SANTAI</h4><div class="sub">Sofa · tanaman · tempat melepas penat</div><div class="people"><span class="minifig green rest"><i class="head"></i><i class="torso"></i><i class="legs"></i></span></div></div>
+</div><div class="notice" id="roomInfo">Pilih salah satu ruangan untuk melihat keterangan. Karakter bergaya figur balok mainan adalah visual kantor. Gerak avatar menandakan tugas antrean lokal, bukan bukti agen AI sedang bekerja.</div>
 </section>
 <aside class="panel"><div class="panel-head"><h3>👥 Status tim</h3><span class="muted">Contoh</span></div><div class="team-list" id="teamList">
 <div class="team" data-team="ATLAS"><div><b>ATLAS</b><small>Direktur & koordinator</small></div><span class="pill work">Koordinasi</span></div>
@@ -78,7 +109,7 @@ button{border:1px solid var(--line);background:#1b2b42;color:var(--text);padding
 </section>
 <section class="panel"><div class="panel-head"><h3>🕘 Aktivitas terbaru</h3><span class="muted">Log perangkat ini</span></div><div class="activity" id="activityList"><div class="event"><span class="dot"></span><div><p>Dashboard siap menerima penugasan.</p><small>SESI INI</small></div></div></div></section>
 </div>
-<div class="notice"><b>Batas integrasi saat ini:</b> Penugasan yang dibuat di sini hanya masuk antrean lokal pada browser/perangkat ini. Avatar bergerak sebagai indikator visual tugas yang menunggu, bukan bukti agen AI sedang bekerja. Belum ada backend atau koneksi ke agen AI, GitHub Actions, maupun YouTube Studio. Untuk eksekusi nyata, tahap berikutnya memerlukan backend dan konektor/worker. Persetujuan publikasi tetap wajib dari Bos.</div>
+<div class="notice"><b>Batas integrasi saat ini:</b> Penugasan yang dibuat di sini hanya masuk antrean lokal pada browser/perangkat ini. Avatar figur balok bergerak sebagai indikator tugas yang menunggu, bukan bukti agen AI sedang bekerja. Belum ada backend atau koneksi ke agen AI, GitHub Actions, maupun YouTube Studio. Untuk eksekusi nyata, tahap berikutnya memerlukan backend dan konektor/worker. Persetujuan publikasi tetap wajib dari Bos.</div>
 </main>
 <script>
 const info={
