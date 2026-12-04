@@ -1,6 +1,6 @@
 import http from "node:http";
 import { spawn } from "node:child_process";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile, readdir, stat } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -75,6 +75,48 @@ const server = http.createServer(async (req, res) => {
   }
 
   const url = new URL(req.url || "/", "http://localhost");
+
+  if (req.method === "GET" && ["/office.html", "/demo/index.html"].includes(url.pathname)) {
+    const relative = url.pathname === "/office.html" ? "office.html" : "demo/index.html";
+    try {
+      const html = await readFile(join(ROOT, relative), "utf8");
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }).end(html);
+    } catch {
+      send(res, 404, { error: "Halaman tidak ditemukan." });
+    }
+    return;
+  }
+
+  if (req.method === "GET" && url.pathname === "/api/runs") {
+    try {
+      const dir = join(ROOT, "runs");
+      const names = await readdir(dir).catch(() => []);
+      const files = await Promise.all(names.filter(name => name.endsWith(".md")).map(async filename => {
+        const info = await stat(join(dir, filename));
+        return { filename, modified: info.mtime.toISOString(), size: info.size, topic: filename.replace(/^.*?T/, "").replace(/Z-/, " ").replace(/\.md$/, "").replace(/-/g, " ") };
+      }));
+      files.sort((a, b) => b.modified.localeCompare(a.modified));
+      send(res, 200, { runs: files });
+    } catch {
+      send(res, 200, { runs: [] });
+    }
+    return;
+  }
+
+  if (req.method === "GET" && url.pathname.startsWith("/api/runs/")) {
+    const filename = decodeURIComponent(url.pathname.slice("/api/runs/".length));
+    if (!/^[a-zA-Z0-9._-]+\.md$/.test(filename) || filename.includes("..")) {
+      send(res, 400, { error: "Nama laporan tidak valid." });
+      return;
+    }
+    try {
+      const content = await readFile(join(ROOT, "runs", filename), "utf8");
+      res.writeHead(200, { "content-type": "text/markdown; charset=utf-8", "content-disposition": `inline; filename="${filename}"`, "cache-control": "no-store" }).end(content);
+    } catch {
+      send(res, 404, { error: "Laporan tidak ditemukan." });
+    }
+    return;
+  }
 
   if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/agents.html")) {
     try {
