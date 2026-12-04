@@ -42,6 +42,11 @@ Sesudah secret tersimpan, Codespace perlu dimulai ulang/rebuild satu kali agar k
 - Render: `POST /api/video/render`
 - Node 18+ untuk server agen; Node 22.19+ dan FFmpeg untuk render HyperFrames.
 
+## Pembaruan lanjutan — 2026-12-05
+- Commit terbaru: `abd476ace47a7c0b3198d9475db281e681382a3d` — API privat diperketat: CORS wildcard dihapus, permintaan POST lintas-origin ditolak, dan satu proses tim agen dijalankan pada satu waktu untuk mencegah pemakaian kuota bersamaan.
+- GitHub Actions pemeriksaan sintaks/dashboard dipicu oleh commit tersebut: https://github.com/sutanmaulana209-dev/hyperframes/actions/runs/47404456107. Saat catatan ini diperbarui, run masih berjalan; jangan klaim lulus sebelum hasil final terlihat.
+- Kode dan konfigurasi sudah diperiksa, tetapi server Codespace aktif dan status secret tidak dapat diverifikasi melalui akses repository. Jangan pernah meminta pengguna menempelkan API key ke chat.
+
 ## Pekerjaan berikutnya
 1. Pemilik menyimpan `GROQ_API_KEY` di Codespaces Secret.
 2. Rebuild/restart Codespace `urban orbit` satu kali.
