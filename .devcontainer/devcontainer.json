@@ -1,6 +1,7 @@
 {
   "name": "Kantor AI YouTube",
   "postStartCommand": "bash ai-office/start.sh",
+  "postAttachCommand": "bash ai-office/start.sh",
   "forwardPorts": [8787],
   "portsAttributes": {
     "8787": {
