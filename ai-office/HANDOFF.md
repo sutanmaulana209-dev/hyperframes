@@ -48,6 +48,7 @@ Lima peran: Peneliti, Penulis Naskah, Produser Visual, Editor/Pemeriksa, Strateg
 - `ai-office/demo/index.html`: scene animasi 12 detik untuk render HyperFrames; berisi intro, lima divisi, empat karakter, kantin/lounge, dan timeline GSAP.
 - `ai-office/RENDER-DEMO.md`: langkah render.
 - Scene demo mengikuti pola template Blank bawaan repository: root `data-composition-id`, metadata durasi/ukuran, `window.__timelines["main"]`.
+- Posisi meja dan cangkir pada area lounge sudah diperbaiki setelah review kode.
 - Scene masih berupa sumber HTML; **belum diuji render dan belum ada MP4 yang terverifikasi**.
 
 ### HyperFrames yang diperiksa
@@ -95,6 +96,8 @@ Untuk render demo:
 - CI workflow: `1ff7bfc65213c9a58f718c2a1375578a72b7e39a`
 - Scene demo: `ffddb0ea04d99c52f259e3faa0b83048f60e4a1f`
 - Panduan render: `db4db0c2dc00b6f578a8616c62657e0a6876af0b`
+- Perbaikan posisi furnitur lounge: `ecb2ef0f12e0e066101490bff54343fb87946ed1`
+- Workflow cek scene demo diperluas; run terbaru `47393832332` sempat terlihat berjalan, hasil akhir belum terkonfirmasi.
 
 ## Kalimat untuk melanjutkan di chat baru
 "Lanjutkan proyek Kantor AI YouTube dari HANDOFF.md di repository hyperframes, branch ai-office-setup. Baca catatan terakhir dulu dan teruskan dari pekerjaan yang belum selesai tanpa mengulang."
