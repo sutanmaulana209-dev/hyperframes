@@ -1,4 +1,4 @@
-name: AI Office server check
+name: AI Office server and demo checks
 on:
   push:
     branches: [ai-office-setup]
@@ -16,5 +16,12 @@ jobs:
           node-version: 20
       - name: Check server JavaScript syntax
         run: node --check ai-office/server.mjs
-      - name: Check dashboard files exist
-        run: test -s ai-office/agents.html && test -s ai-office/README.md && test -s ai-office/HANDOFF.md
+      - name: Check dashboard, docs, and demo files
+        run: |
+          test -s ai-office/agents.html
+          test -s ai-office/README.md
+          test -s ai-office/HANDOFF.md
+          test -s ai-office/demo/index.html
+          test -s ai-office/RENDER-DEMO.md
+          grep -q 'data-composition-id="main"' ai-office/demo/index.html
+          grep -q 'window.__timelines\["main"\]' ai-office/demo/index.html
