@@ -56,3 +56,13 @@ Sesudah secret tersimpan, Codespace perlu dimulai ulang/rebuild satu kali agar k
 
 ## Prompt chat baru
 "Lanjutkan proyek Kantor AI YouTube dari HANDOFF.md di repository hyperframes, branch ai-office-setup. Baca catatan terakhir dan teruskan dari pekerjaan yang belum selesai tanpa mengulang."
+
+
+## Perbaikan startup Codespaces — 2026-12-05
+- Memperbaiki `ai-office/start.sh`: tidak lagi bergantung pada direktori kerja Codespaces, memeriksa Node.js, menunggu health check hingga 15 detik, dan menampilkan log jika server gagal menyala.
+- Menambahkan `postAttachCommand` selain `postStartCommand` agar server diperiksa/dinyalakan saat Codespace dibuka kembali.
+- Commit startup: `11e45bf14e5e79902934484977540508171d05d6`.
+- Commit konfigurasi Codespaces: `61555e9f80984e5ae4f65dccac485b03d6b105b1`.
+- GitHub Actions untuk commit startup tercatat berjalan: https://github.com/sutanmaulana209-dev/hyperframes/actions/runs/47407008280. Tunggu hasil akhir sebelum menyatakan lulus.
+- Catatan penting: perubahan `.devcontainer/devcontainer.json` memerlukan **Rebuild Container** agar konfigurasi baru diterapkan pada Codespace yang sudah dibuat. Saya tidak dapat mengoperasikan terminal atau menekan Rebuild di sesi Codespace pengguna dari koneksi GitHub repository.
+- Setelah rebuild, startup otomatis akan mencoba menjalankan server dan memeriksa `/health`. Jika gagal, penyebabnya tercatat di `ai-office/logs/server.log`.
