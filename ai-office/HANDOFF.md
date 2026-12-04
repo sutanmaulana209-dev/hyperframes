@@ -103,3 +103,22 @@ Required next steps:
 5. Fix runtime errors and only then call the agent system operational.
 Important: this is an orchestrator calling one model five times in sequence, not five independent autonomous model instances. It does not yet fetch the user's YouTube analytics/channel data automatically, render video, or publish. It generates draft production outputs for review.
 No API key is installed and no runtime test has been performed. Do not claim the system is running until tested.
+
+## Update lanjutan — 2026-12-05
+Fokus implementasi agen AI:
+- `ai-office/server.mjs` sekarang menggunakan API format OpenAI-compatible (default Groq), melayani dashboard pada `/`, health check pada `/health`, chat koordinator pada `/api/chat`, dan orkestrasi lima agen pada `/api/agents/run`.
+- Lima peran: Peneliti, Penulis Naskah, Produser Visual, Editor/Pemeriksa, Strategi YouTube.
+- Hasil agen digabung menjadi Markdown dan disimpan di `ai-office/runs/` pada mesin Codespaces; dashboard juga menyediakan tombol unduh.
+- `ai-office/agents.html` diperbarui untuk status koneksi, jalankan agen, tampilan hasil, dan unduh Markdown.
+- `ai-office/README.md` diperbarui dengan langkah setup dan batas kemampuan.
+- Workflow GitHub Actions `.github/workflows/ai-office-check.yml` ditambahkan untuk menjalankan `node --check ai-office/server.mjs` dan pemeriksaan berkas saat push ke branch.
+- Commit terkait: server `5e2f352703b58b94dbc92b5c65a3c1c12e03d864`; dashboard `e7017b241434dd2d88326721e1124728b1cfa492`; README `99df5a41bc92fd56c593a578b48018429f55d6fd`; workflow `1ff7bfc65213c9a58f718c2a1375578a72b7e39a`.
+- GitHub Actions run ID `47392476705` terlihat `in_progress` saat terakhir diperiksa; jangan klaim lulus sampai conclusion=success.
+
+Sisa pengaktifan yang butuh pemilik akun:
+1. Tambahkan Codespaces Secret `GROQ_API_KEY` pada repository.
+2. Buka Codespace yang sudah ada, jalankan `node ai-office/server.mjs` di root repository, lalu buka forwarded port 8787.
+3. Tes /health dan jalankan satu contoh tugas. Ini belum dilakukan; server belum dinyatakan aktif.
+4. Setelah agen terbukti bekerja, lanjut integrasi pengambilan data kanal YouTube, pencarian sumber web nyata, dan pipeline HyperFrames untuk render MP4.
+
+Penting: orkestrasi ini masih satu model yang dipanggil lima kali secara serial; bukan agen otonom yang terus bekerja di latar belakang. Tidak otomatis membaca analytics YouTube atau mempublikasikan video. Jangan mengklaim semua pekerjaan selesai sampai runtime test dan output nyata berhasil.
