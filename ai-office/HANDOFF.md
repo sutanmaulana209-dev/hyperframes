@@ -3,36 +3,49 @@
 **Diperbarui:** 2026-12-05
 **Repo:** https://github.com/sutanmaulana209-dev/hyperframes
 **Branch:** `ai-office-setup`
-**Codespace yang dipakai:** `urban orbit` (jangan gunakan `effective lamp`).
+**Codespace:** `urban orbit` (jangan gunakan `effective lamp`).
 
 ## Tujuan
-Kantor produksi AI YouTube pribadi yang nyaman dipakai dari HP, mempertahankan identitas dan video kanal lama, mengutamakan alat gratis, dan tidak menerbitkan apa pun tanpa persetujuan pengguna.
+Kantor produksi AI YouTube pribadi yang nyaman dipakai dari HP, mempertahankan identitas kanal dan video lama, mengutamakan alat gratis, dan tidak menerbitkan apa pun tanpa persetujuan pengguna.
 
-## Yang sudah dibuat dan diperiksa
-- Dashboard terpadu: `ai-office/agents.html`, dirancang untuk HP.
-- Simulasi kantor: `ai-office/office.html`, dengan divisi, karakter bergerak, kantin, dan lounge.
-- Scene animasi demo: `ai-office/demo/index.html`.
-- Server: `ai-office/server.mjs`, menyediakan dashboard, health, lima tahap agen, laporan, serta endpoint render.
+## Yang sudah dibuat
+- Dashboard HP: `ai-office/agents.html`.
+- Simulasi kantor: `ai-office/office.html`, dengan divisi, karakter bergerak, kantin, lounge.
+- Scene demo: `ai-office/demo/index.html`.
+- Server: `ai-office/server.mjs`, dashboard, health, lima tahap agen, laporan, endpoint render.
 - Lima peran: Peneliti, Penulis Naskah, Produser Visual, Editor/Pemeriksa, Strategi YouTube.
-- Startup otomatis Codespaces disiapkan melalui `.devcontainer/devcontainer.json` dan `ai-office/start.sh`; belum diuji pada Codespace aktif dan perlu Rebuild Container satu kali untuk menerapkan konfigurasi baru.
-- Workflow pemeriksaan sintaks/dashboard sukses: https://github.com/sutanmaulana209-dev/hyperframes/actions/runs/47395989545
-- **MP4 demo sudah berhasil dirender dan diverifikasi** oleh GitHub Actions. Artifact `kantor-ai-demo-mp4`, ukuran 1,48 MB, tersedia sampai 2026-12-18: https://github.com/sutanmaulana209-dev/hyperframes/actions/runs/47395838264
+- Startup Codespaces: `ai-office/start.sh` dan `.devcontainer/devcontainer.json`.
+- MP4 demo 12 detik sudah berhasil dirender oleh GitHub Actions; artifact `kantor-ai-demo-mp4` (1,48 MB), tersedia sampai 2026-12-18: https://github.com/sutanmaulana209-dev/hyperframes/actions/runs/47395838264
 
-## Satu penghalang aktivasi yang perlu tindakan pemilik
-Agen AI memerlukan API key. Belum ada konfirmasi bahwa `GROQ_API_KEY` sudah disimpan sebagai GitHub Codespaces Secret. Buat key di https://console.groq.com/keys lalu simpan nilai key itu (bukan teks nama secret) di https://github.com/sutanmaulana209-dev/hyperframes/settings/secrets/codespaces dengan nama persis `GROQ_API_KEY`. Jangan kirim key ke chat atau commit ke repo.
+## Fakta penting yang sudah dikonfirmasi pengguna — JANGAN MINTA DIULANG
+- Pengguna sudah membuat dan menyimpan secret `GROQ_API_KEY` di GitHub Codespaces.
+- Pengguna sudah menjalankan ulang/restart Codespace `urban orbit`.
+- Konfirmasi pengguna tercatat dalam percakapan 2026-12-04 sekitar 18:39 UTC: “sudah tersimpan” dan “sudah saya jalankan”.
+- Jangan minta pengguna membuat API key lagi, menyalin key, menyimpan secret lagi, atau mengulang restart sebagai langkah awal.
+- Secret tidak boleh diminta lewat chat dan tidak boleh dimasukkan ke Git.
 
-Sesudah secret tersimpan, Codespace perlu dimulai ulang/rebuild satu kali agar konfigurasi startup otomatis berlaku. Port 8787 privat dan diarahkan ke dashboard. Codespace harus tetap aktif; Codespaces dapat berhenti saat idle dan memiliki kuota gratis terbatas.
+## Perbaikan terakhir dan verifikasi
+- Commit `abd476ace47a7c0b3198d9475db281e681382a3d`: API privat diperketat, CORS wildcard dihapus, POST lintas-origin ditolak, proses agen tidak boleh tumpang tindih.
+- Commit `11e45bf14e5e79902934484977540508171d05d6`: startup script diperbaiki agar tidak bergantung pada working directory, memeriksa Node, menunggu health check 15 detik, menyimpan log dan PID.
+- Commit `61555e9f80984e5ae4f65dccac485b03d6b105b1`: `postStartCommand` dan `postAttachCommand` menjalankan startup script; port 8787 privat.
+- GitHub Actions run https://github.com/sutanmaulana209-dev/hyperframes/actions/runs/47407008280: job `syntax` completed dengan conclusion `success`, termasuk pemeriksaan sintaks server dan rute dashboard. Ini tidak membuktikan server Codespace aktif.
+- Commit catatan koreksi ini akan menyusul.
 
-## Batas kemampuan saat ini — jangan klaim lebih dari ini
+## Status yang benar-benar belum terverifikasi
+- Apakah server Node benar-benar hidup di Codespace aktif dan port 8787 ter-forward.
+- Apakah proses server menerima secret Groq di environment.
+- Apakah eksekusi satu tugas berhasil menyelesaikan lima tahap dan menyimpan laporan.
+- Web tool tidak dapat membuka URL Codespace privat; koneksi GitHub repository tidak menyediakan akses terminal, port-forward, atau tombol Rebuild untuk Codespace.
+
+## Batas kemampuan aplikasi
 - Lima peran diproses oleh satu model secara serial, bukan lima agen otonom independen.
-- Belum ada integrasi otomatis YouTube Analytics atau pengambilan data channel.
-- Riset web dan verifikasi sumber belum diotomatisasi di server.
-- Scene MP4 yang sudah berhasil adalah demo kantor 12 detik, bukan video konten YouTube penuh dari naskah.
-- Belum diuji runtime end-to-end di Codespace aktif: server, API key, eksekusi lima agen, dan penyimpanan laporan.
+- Belum ada integrasi YouTube Analytics otomatis atau pengambilan data channel.
+- Riset web dan verifikasi sumber belum diotomatisasi dalam server.
+- MP4 yang sudah ada adalah demo kantor 12 detik, bukan video konten YouTube penuh.
 - Model/kuota gratis Groq dapat berubah dan tidak dijamin tanpa batas.
-- Jangan mengunggah, menjadwalkan, atau mengubah video kanal tanpa persetujuan.
+- Jangan mengunggah, menjadwalkan, atau mengubah video kanal tanpa persetujuan pengguna.
 
-## Arsitektur dan cara pakai
+## Arsitektur
 - Dashboard: `/` atau `/agents.html`
 - Simulasi: `/office.html`
 - Scene: `/demo/index.html`
@@ -42,21 +55,11 @@ Sesudah secret tersimpan, Codespace perlu dimulai ulang/rebuild satu kali agar k
 - Render: `POST /api/video/render`
 - Node 18+ untuk server agen; Node 22.19+ dan FFmpeg untuk render HyperFrames.
 
-## Pembaruan lanjutan — 2026-12-05
-- Commit `abd476ace47a7c0b3198d9475db281e681382a3d` — API privat diperketat: CORS wildcard dihapus, permintaan POST lintas-origin ditolak, dan satu proses tim agen dijalankan pada satu waktu untuk mencegah pemakaian kuota bersamaan.
-- Commit startup `11e45bf14e5e79902934484977540508171d05d6`: startup server lebih andal, log dan PID dicatat, health check menunggu hingga 15 detik.
-- Commit konfigurasi Codespaces `61555e9f80984e5ae4f65dccac485b03d6b105b1`: server dicoba otomatis saat Codespace start/attach, port 8787 privat.
-- **Pemeriksaan GitHub Actions untuk startup lulus**: run https://github.com/sutanmaulana209-dev/hyperframes/actions/runs/47407008280 — job `syntax` selesai dengan conclusion `success`, termasuk pemeriksaan sintaks server dan rute dashboard. Ini bukan bukti server Codespace aktif.
-- Kode dan konfigurasi sudah diperiksa, tetapi server Codespace aktif dan status secret tidak dapat diverifikasi melalui akses repository. Jangan pernah meminta pengguna menempelkan API key ke chat.
-- Perubahan `.devcontainer/devcontainer.json` memerlukan **Rebuild Container** agar konfigurasi baru diterapkan pada Codespace yang sudah dibuat. Saya tidak dapat mengoperasikan terminal atau menekan Rebuild di sesi Codespace pengguna dari koneksi GitHub repository.
-- Setelah rebuild, startup otomatis akan mencoba menjalankan server dan memeriksa `/health`. Jika gagal, penyebabnya tercatat di `ai-office/logs/server.log`.
-
-## Pekerjaan berikutnya
-1. Pemilik menyimpan `GROQ_API_KEY` di Codespaces Secret.
-2. Rebuild/restart Codespace `urban orbit` satu kali.
-3. Pastikan port 8787 terbuka privat dan halaman dashboard tampil.
-4. Uji `/health`, lalu jalankan satu tugas kecil dan pastikan lima tahap serta laporan berhasil.
-5. Setelah itu, baru tambah integrasi YouTube Analytics dan alur produksi video konten lengkap; minta persetujuan sebelum publikasi.
+## Langkah kerja berikutnya — jangan ulang setup secret
+1. Temukan cara memverifikasi server/port Codespace aktif tanpa meminta pengguna mengulang pembuatan secret.
+2. Jika server hidup, buka dashboard melalui forwarded port 8787 dan jalankan satu tes ringan; cek `/health`, `configured:true`, lima agen, dan laporan.
+3. Jika server tidak hidup, diagnosa log `ai-office/logs/server.log` atau konfigurasi Codespace; jangan menebak.
+4. Setelah runtime lolos, lanjutkan integrasi YouTube Analytics dan produksi video konten lengkap dengan persetujuan sebelum publikasi.
 
 ## Prompt chat baru
-"Lanjutkan proyek Kantor AI YouTube dari HANDOFF.md di repository hyperframes, branch ai-office-setup. Baca catatan terakhir dan teruskan dari pekerjaan yang belum selesai tanpa mengulang."
+"Lanjutkan Kantor AI YouTube dari HANDOFF.md di repo hyperframes, branch ai-office-setup. Pengguna SUDAH menyimpan GROQ_API_KEY dan SUDAH restart Codespace urban orbit. Jangan minta mengulang setup. Lanjutkan diagnosis runtime/port 8787."
