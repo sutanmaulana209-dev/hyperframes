@@ -1,40 +1,46 @@
 # Kantor AI YouTube
 
-Satu dashboard mobile untuk mengelola workflow produksi kanal YouTube yang sudah ada.
+Dashboard terpadu untuk mengelola tim AI, melihat simulasi kantor, membuat demo MP4, dan membuka laporan produksi dari satu halaman yang ramah HP.
 
-## Dashboard terpadu
-Buka dashboard pada root server: `/` atau `/agents.html`. Di dalamnya tersedia:
-- **Beranda:** pintasan pekerjaan dan laporan terbaru.
-- **Tim AI:** jalankan lima peran berurutan dan unduh hasil Markdown.
-- **Kantor:** simulasi visual melalui tab yang sama.
-- **Produksi video:** pratinjau scene animasi dan petunjuk render MP4.
-- **Laporan:** daftar hasil produksi yang disimpan di Codespace.
+## Dashboard satu pintu
+- `agents.html`: halaman utama dengan tab Beranda, Tim AI, Kantor, Produksi Video, dan laporan.
+- `server.mjs`: server API untuk agen, daftar laporan, pratinjau kantor, dan render HyperFrames.
+- `office.html`: simulasi kantor dengan karakter bergerak, divisi, kantin, dan lounge.
+- `demo/index.html`: scene animasi kantor 12 detik untuk MP4.
+- `RENDER-DEMO.md`: panduan render manual jika render satu tombol belum bisa dijalankan.
+- `HANDOFF.md`: catatan kesinambungan proyek.
 
-Server menyediakan `GET /health`, `GET /api/runs`, `GET /api/runs/:filename`, dan `POST /api/agents/run`.
+## Aktivasi awal (satu kali)
+1. Buat API key di [Groq Console](https://console.groq.com/keys), lalu simpan di GitHub Codespaces Secret dengan nama `GROQ_API_KEY`. Isi Secret adalah nilai key dari Groq. Jangan kirim key melalui chat atau commit ke Git.
+2. Di Codespace aktif `urban orbit`, buka terminal pada root repository dan jalankan:
+   ```bash
+   node ai-office/server.mjs
+   ```
+3. Buka port `8787` dari tab Ports. Gunakan alamat itu sebagai dashboard Kantor AI.
 
-## Aktivasi (satu kali)
-1. Buat API key di [Groq Console](https://console.groq.com/keys), simpan sebagai GitHub Codespaces Secret bernama `GROQ_API_KEY`. Isi Secret adalah nilai API key. Jangan pernah membagikannya di chat atau Git.
-2. Pada Codespace aktif, dari root repository jalankan `node ai-office/server.mjs`.
-3. Buka port `8787` dari tab Ports. Setelah itu semua menu dashboard berada pada satu halaman.
+Setelah server berjalan, pekerjaan harian dilakukan dari satu halaman dashboard. Server agen memerlukan Node.js 18+ dan tidak perlu install paket tambahan.
 
-Node.js 18+ diperlukan untuk server agen. Tidak perlu install paket tambahan untuk server ini.
+## Fitur dashboard
+- **Beranda:** pintasan ke semua bagian dan laporan terakhir.
+- **Tim AI:** menjalankan lima tahap (Peneliti, Penulis Naskah, Produser Visual, Editor/Pemeriksa, Strategi YouTube), lalu mengunduh laporan Markdown.
+- **Kantor:** simulasi visual kantor dan ruang santai.
+- **Produksi video:** pratinjau scene, tombol render MP4, status render, dan pemutar/tautan simpan MP4.
+- **Laporan:** daftar dan buka hasil produksi yang tersimpan di `ai-office/runs/`.
 
-## Provider
-Default endpoint `https://api.groq.com/openai/v1/chat/completions`, model `openai/gpt-oss-120b`, port `8787`. Ketersediaan model dan kuota free-tier dapat berubah; tidak dijamin tanpa batas.
+## Render MP4 dari dashboard
+Tombol **Buat MP4 Demo** akan mencoba menjalankan:
+1. `npx hyperframes browser ensure`
+2. `npx hyperframes render -c ai-office/demo/index.html -o ai-office/demo/kantor-ai-demo.mp4`
 
-## Render MP4
-Scene sumber ada di `demo/index.html`. Untuk merender melalui HyperFrames dibutuhkan Node.js 22.19+, FFmpeg, dan browser HyperFrames:
-```bash
-npx hyperframes browser ensure
-npx hyperframes render -c ai-office/demo/index.html -o ai-office/demo/kantor-ai-demo.mp4
-```
-Pratinjau scene pada dashboard bukan file MP4. MP4 belum dianggap selesai sampai render berhasil dan hasilnya diperiksa.
+Render memerlukan Node.js **22.19+**, FFmpeg, CLI HyperFrames dan browser yang dapat diunduh di Codespace. Jika versi Node tidak cocok atau dependensi tidak tersedia, dashboard menampilkan kendala. Panduan manual ada di [RENDER-DEMO.md](./RENDER-DEMO.md).
 
-## Batas kemampuan
-- Lima peran dijalankan oleh satu model yang dipanggil berurutan, bukan lima agen independen.
-- Belum otomatis membaca analytics YouTube, melakukan verifikasi web langsung, atau mempublikasikan video.
-- Tidak ada upload/jadwal tayang tanpa persetujuan pemilik.
-- Workflow GitHub Actions memeriksa sintaks dan keberadaan berkas, bukan menguji API provider atau render runtime.
+## Provider dan batasan
+Default provider:
+- `AI_API_URL=https://api.groq.com/openai/v1/chat/completions`
+- `AI_MODEL=openai/gpt-oss-120b`
+- `AI_OFFICE_PORT=8787`
+
+Ketersediaan model dan kuota free-tier dapat berubah; tidak dijamin tanpa batas. Orkestrator memanggil satu model lima kali secara berurutan, bukan lima agen independen. Belum otomatis mengambil analytics YouTube, melakukan riset web terverifikasi, membuat video lengkap dari setiap naskah, atau mempublikasikan video. Hasil AI perlu diperiksa sebelum dipakai. Tidak ada publikasi tanpa persetujuan pemilik.
 
 ## Keamanan
-API key hanya di Codespaces Secret/environment server. Jangan letakkan di HTML, browser, Git, screenshot, atau percakapan.
+API key hanya berada di Codespaces Secret/environment server. Jangan masukkan key ke HTML, browser, Git, screenshot, atau percakapan.
