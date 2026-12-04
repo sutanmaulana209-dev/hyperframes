@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a2b"><title>Indonesia League AI Studio — Office</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131f32;--panel2:#1a2940;--line:#2b3d57;--muted:#9aabc2;--text:#edf4ff;--cyan:#55d6d0;--gold:#f3c66a;--green:#78d69a;--pink:#e99ab8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b3150 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line);background:#0c1627dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#55d6d0,#3c7fba);display:grid;place-items:center;color:#071522;font-weight:900;font-size:18px}.brand h1{font-size:16px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.demo{background:#493b20;color:#ffdc8b;border:1px solid #846a35;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:800;letter-spacing:.08em}
+main{max-width:1400px;margin:auto;padding:22px}.welcome{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}.welcome h2{margin:0;font-size:25px}.welcome p{color:var(--muted);margin:5px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat,.panel{background:linear-gradient(145deg,#17263b,#111c2e);border:1px solid var(--line);border-radius:16px}.stat{padding:15px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:6px}.stat em{font-style:normal;color:var(--cyan);font-size:11px}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.9fr);gap:16px}.panel{padding:16px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.panel h3{margin:0;font-size:15px}.muted{color:var(--muted);font-size:12px}
+.floor{min-height:460px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(112px,1fr));gap:10px;padding:10px;border-radius:14px;background:linear-gradient(135deg,#1b2e43,#122035);border:1px solid #31455f;perspective:900px}
+.room{position:relative;border:1px solid #425a74;border-radius:12px;background:linear-gradient(145deg,#263c54,#1a2c42);padding:10px;min-width:0;box-shadow:inset 0 -5px 0 #0c1726;transition:.2s}
+.room:hover{border-color:var(--cyan);transform:translateY(-2px)}.room h4{margin:0 0 5px;font-size:12px}.room .sub{font-size:10px;color:#aabbd0}.room .people{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}
+.person{width:30px;height:30px;border-radius:10px;background:#d7e8f5;color:#142338;display:grid;place-items:center;font-size:15px;position:relative}.person:after{content:"";position:absolute;width:7px;height:7px;border:2px solid #18283e;border-radius:50%;right:-2px;bottom:-2px;background:var(--green)}.person.rest:after{background:var(--gold)}.person.idle:after{background:#92a2b6}
+.room.atlas{grid-column:1/3}.room.mecha{grid-column:3}.room.eco{grid-column:4}.room.fact{grid-column:1}.room.story{grid-column:2}.room.pixel{grid-column:3}.room.growth{grid-column:4}.room.content{grid-column:1/3}.room.meeting{grid-column:3}.room.cafe{grid-column:4}
+.room.cafe{background:linear-gradient(145deg,#4a3c32,#2b2b35)}.room.lounge{grid-column:1/3;background:linear-gradient(145deg,#3d3b54,#242c45)}
+.room.selected{outline:2px solid var(--cyan);outline-offset:1px}
+.team-list{display:grid;gap:8px}.team{display:flex;align-items:center;justify-content:space-between;padding:10px;border-radius:11px;background:#19283d;border:1px solid transparent;cursor:pointer}.team:hover,.team.active{border-color:var(--cyan)}.team b{font-size:12px}.team small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.pill{font-size:10px;padding:4px 7px;border-radius:99px;background:#263b51;color:#b9cbe0}.pill.work{color:#8de3bd;background:#173d39}.pill.rest{color:#ffdc8b;background:#493b20}.pill.idle{color:#c0cbe0}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.task{padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task b{font-size:12px}.task p{margin:3px 0;color:var(--muted);font-size:11px}.bar{height:6px;background:#263951;border-radius:9px;margin-top:7px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#55d6d0,#78d69a);border-radius:9px}
+.activity{display:grid;gap:11px}.event{display:flex;gap:10px;align-items:start}.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);margin-top:5px;flex:none}.event p{margin:0;font-size:11px}.event small{color:var(--muted);font-size:10px}
+button{border:1px solid var(--line);background:#1b2b42;color:var(--text);padding:8px 11px;border-radius:9px;cursor:pointer}button:hover{border-color:var(--cyan)}.toolbar{display:flex;gap:7px;flex-wrap:wrap}
+.notice{margin-top:14px;padding:12px;border-radius:12px;background:#1d2b3d;border:1px solid #40536c;color:#b8c8dc;font-size:11px}
+@media(max-width:850px){main{padding:14px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.floor{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}.room,.room.atlas,.room.mecha,.room.eco,.room.fact,.room.story,.room.pixel,.room.growth,.room.content,.room.meeting,.room.cafe,.room.lounge{grid-column:auto;min-height:115px}.room.atlas,.room.content,.room.lounge{grid-column:span 2}.bottom{grid-template-columns:1fr}.welcome{align-items:start;flex-direction:column}}
+@media(max-width:420px){header{padding:12px}.brand h1{font-size:13px}.demo{font-size:9px}.floor{gap:7px;padding:7px}.room{padding:8px}.stats{gap:8px}.stat{padding:11px}.stat strong{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">IL</div><div><h1>INDONESIA LEAGUE AI STUDIO</h1><p>Virtual Office · Command Center</p></div></div><span class="demo">MODE DEMO</span></header>
+<main>
+<section class="welcome"><div><h2>Selamat datang, Bos 👋</h2><p>Pantau ruang kerja, tugas, dan kesejahteraan tim dalam satu tempat.</p></div><div class="toolbar"><button id="allBtn">Semua tim</button><button id="resetBtn">Reset tampilan</button></div></section>
+<section class="stats">
+<div class="stat"><small>Jumlah divisi</small><strong>08</strong><em>ATLAS + 7 tim</em></div>
+<div class="stat"><small>Tugas contoh aktif</small><strong id="activeCount">03</strong><em>Data simulasi</em></div>
+<div class="stat"><small>Istirahat contoh</small><strong id="restCount">02</strong><em>Kantin & ruang santai</em></div>
+<div class="stat"><small>Menunggu persetujuan</small><strong>01</strong><em>Keputusan tetap di tangan Bos</em></div>
+</section>
+<div class="grid">
+<section class="panel"><div class="panel-head"><h3>🏢 Denah kantor interaktif</h3><span class="muted">Pilih ruangan untuk melihat tim</span></div>
+<div class="floor" id="floor">
+<div class="room atlas" data-team="ATLAS"><h4>🎛️ COMMAND CENTER · ATLAS</h4><div class="sub">Briefing · koordinasi · persetujuan</div><div class="people"><span class="person">🤖</span></div></div>
+<div class="room mecha" data-team="MECHAVISION"><h4>⚙️ MECHAVISION</h4><div class="sub">Mekanisme benda</div><div class="people"><span class="person">🧑‍🔬</span><span class="person">👩‍🔬</span></div></div>
+<div class="room eco" data-team="ECOGENESIS"><h4>🌿 ECOGENESIS</h4><div class="sub">Alam & lingkungan</div><div class="people"><span class="person rest">🌱</span></div></div>
+<div class="room fact" data-team="FACTFORGE"><h4>🔎 FACTFORGE</h4><div class="sub">Riset & pemeriksaan fakta</div><div class="people"><span class="person">🕵️</span><span class="person">📚</span></div></div>
+<div class="room story" data-team="STORYPULSE"><h4>✍️ STORYPULSE</h4><div class="sub">Naskah & storyboard</div><div class="people"><span class="person">📝</span></div></div>
+<div class="room pixel" data-team="PIXELFORGE"><h4>🎬 PIXELFORGE</h4><div class="sub">Studio animasi</div><div class="people"><span class="person idle">🎨</span><span class="person idle">🖥️</span></div></div>
+<div class="room growth" data-team="GROWTHCORE"><h4>📈 GROWTHCORE</h4><div class="sub">Analitik YouTube</div><div class="people"><span class="person">📊</span></div></div>
+<div class="room content" data-team="CONTENTLAB"><h4>💡 CONTENTLAB</h4><div class="sub">Ide baru · seri lanjutan · katalog video lama</div><div class="people"><span class="person">💭</span><span class="person">🎥</span></div></div>
+<div class="room meeting" data-team="MEETING"><h4>🤝 RUANG RAPAT</h4><div class="sub">Diskusi & review bersama</div><div class="people"><span class="person idle">🪑</span></div></div>
+<div class="room cafe" data-team="CAFE"><h4>☕ KANTIN</h4><div class="sub">Makan · minum · rehat</div><div class="people"><span class="person rest">☕</span></div></div>
+<div class="room lounge" data-team="LOUNGE"><h4>🛋️ RUANG SANTAI</h4><div class="sub">Sofa · tanaman · tempat melepas penat</div><div class="people"><span class="person rest">🌴</span></div></div>
+</div><div class="notice" id="roomInfo">Pilih salah satu ruangan untuk melihat keterangan. Ikon karakter pada versi ini hanya ilustrasi DEMO, bukan bukti agen sedang bekerja.</div>
+</section>
+<aside class="panel"><div class="panel-head"><h3>👥 Status tim</h3><span class="muted">Contoh</span></div><div class="team-list" id="teamList">
+<div class="team" data-team="ATLAS"><div><b>ATLAS</b><small>Direktur & koordinator</small></div><span class="pill work">Koordinasi</span></div>
+<div class="team" data-team="MECHAVISION"><div><b>MECHAVISION</b><small>Mekanisme benda</small></div><span class="pill work">Bekerja</span></div>
+<div class="team" data-team="ECOGENESIS"><div><b>ECOGENESIS</b><small>Alam & lingkungan</small></div><span class="pill rest">Istirahat</span></div>
+<div class="team" data-team="FACTFORGE"><div><b>FACTFORGE</b><small>Riset & fakta</small></div><span class="pill work">Riset</span></div>
+<div class="team" data-team="STORYPULSE"><div><b>STORYPULSE</b><small>Naskah & storyboard</small></div><span class="pill work">Menulis</span></div>
+<div class="team" data-team="PIXELFORGE"><div><b>PIXELFORGE</b><small>Produksi animasi</small></div><span class="pill idle">Siaga</span></div>
+<div class="team" data-team="GROWTHCORE"><div><b>GROWTHCORE</b><small>Pertumbuhan YouTube</small></div><span class="pill work">Analisis</span></div>
+<div class="team" data-team="CONTENTLAB"><div><b>CONTENTLAB</b><small>Pengembangan konten</small></div><span class="pill work">Mengembangkan ide</span></div>
+</div></aside>
+</div>
+<div class="bottom">
+<section class="panel"><div class="panel-head"><h3>📋 Papan pekerjaan</h3><span class="muted">Data DEMO</span></div>
+<div class="task"><b>Riset mekanisme benda sehari-hari</b><p>MECHAVISION · Tahap riset</p><div class="bar"><span style="width:65%"></span></div></div>
+<div class="task"><b>Verifikasi sumber episode</b><p>FACTFORGE · Pemeriksaan fakta</p><div class="bar"><span style="width:40%"></span></div></div>
+<div class="task"><b>Pengembangan seri dari katalog lama</b><p>CONTENTLAB · Pengembangan konsep</p><div class="bar"><span style="width:25%"></span></div></div>
+<div class="task"><b>Video final menunggu persetujuan pemilik</b><p>ATLAS · Tidak ada publikasi otomatis</p><div class="bar"><span style="width:90%"></span></div></div>
+</section>
+<section class="panel"><div class="panel-head"><h3>🕘 Aktivitas terbaru</h3><span class="muted">Contoh simulasi</span></div><div class="activity">
+<div class="event"><span class="dot"></span><div><p>ATLAS membagikan brief ke tim riset.</p><small>09:15 · SIMULASI</small></div></div>
+<div class="event"><span class="dot"></span><div><p>FACTFORGE memeriksa referensi dan klaim.</p><small>09:22 · SIMULASI</small></div></div>
+<div class="event"><span class="dot"></span><div><p>STORYPULSE menyiapkan kerangka narasi.</p><small>09:40 · SIMULASI</small></div></div>
+<div class="event"><span class="dot"></span><div><p>Tim ECOGENESIS beristirahat di kantin.</p><small>10:05 · SIMULASI</small></div></div>
+</div></section>
+</div>
+<div class="notice"><b>Catatan kejujuran data:</b> Dashboard ini adalah prototipe visual. Semua status, progres, dan riwayat di atas merupakan data DEMO. Dashboard belum terhubung ke agen AI, GitHub Actions, YouTube Studio, atau sistem tugas langsung. Setelah integrasi, status akan diambil dari aktivitas yang benar-benar tercatat; saat tidak ada proses, tim ditampilkan SIAGA. Persetujuan publikasi tetap wajib dari pemilik channel.</div>
+</main>
+<script>
+const info={
+ATLAS:"ATLAS — pusat komando untuk menerima brief, membagi tugas, memeriksa hasil, dan meminta persetujuan Bos.",
+MECHAVISION:"MECHAVISION — tim riset visual dan penjelasan cara kerja benda sehari-hari.",
+ECOGENESIS:"ECOGENESIS — tim edukasi alam, lingkungan, ekosistem, pertanian, dan peternakan.",
+FACTFORGE:"FACTFORGE — tim pencari sumber dan pemeriksa fakta.",
+STORYPULSE:"STORYPULSE — tim hook, naskah narasi, storyboard, dan subtitle.",
+PIXELFORGE:"PIXELFORGE — studio arahan visual, animasi, kamera, transisi, dan render.",
+GROWTHCORE:"GROWTHCORE — tim analisis views, retensi, judul, thumbnail, dan subscriber.",
+CONTENTLAB:"CONTENTLAB — tim pengembangan ide baru dan seri lanjutan dari katalog video lama.",
+MEETING:"Ruang rapat — tempat koordinasi, evaluasi, dan review bersama.",
+CAFE:"Kantin karyawan — tempat makan, minum, dan beristirahat.",
+LOUNGE:"Ruang santai — area sofa dan rehat agar ritme kerja tetap sehat."
+};
+function selectTeam(id){document.querySelectorAll("[data-team]").forEach(el=>el.classList.toggle("active",el.dataset.team===id));document.getElementById("roomInfo").textContent=info[id]||"Pilih ruangan."}
+document.querySelectorAll(".room,.team").forEach(el=>el.addEventListener("click",()=>selectTeam(el.dataset.team)));
+document.getElementById("allBtn").addEventListener("click",()=>{document.querySelectorAll("[data-team]").forEach(el=>el.classList.remove("active"));document.getElementById("roomInfo").textContent="Semua ruangan ditampilkan. Pilih ruangan atau tim untuk melihat keterangannya."});
+document.getElementById("resetBtn").addEventListener("click",()=>{document.querySelectorAll("[data-team]").forEach(el=>el.classList.remove("active"));document.getElementById("roomInfo").textContent="Tampilan direset. Semua status yang terlihat masih data DEMO.";});
+</script>
+</body></html>
