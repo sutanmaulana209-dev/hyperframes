@@ -1,46 +1,40 @@
 # Kantor AI YouTube
 
-Sistem pendamping produksi untuk mengembangkan kanal YouTube yang sudah ada. Prioritasnya workflow produksi yang bisa dijalankan; simulasi kantor hanya visual pendukung.
+Satu dashboard mobile untuk mengelola workflow produksi kanal YouTube yang sudah ada.
 
-## Isi folder
-- `server.mjs`: server API dan koordinator lima tahap agen.
-- `agents.html`: dashboard mobile satu perintah.
-- `demo/index.html`: scene animasi kantor untuk pipeline HyperFrames.
-- `RENDER-DEMO.md`: persyaratan dan perintah render scene demo.
-- `office.html`: prototipe simulasi kantor interaktif.
-- `WORKFLOW.md`, `STORYBOARD-TEMPLATE.md`: alur dan template produksi.
-- `HANDOFF.md`: catatan status untuk melanjutkan proyek tanpa mengulang.
+## Dashboard terpadu
+Buka dashboard pada root server: `/` atau `/agents.html`. Di dalamnya tersedia:
+- **Beranda:** pintasan pekerjaan dan laporan terbaru.
+- **Tim AI:** jalankan lima peran berurutan dan unduh hasil Markdown.
+- **Kantor:** simulasi visual melalui tab yang sama.
+- **Produksi video:** pratinjau scene animasi dan petunjuk render MP4.
+- **Laporan:** daftar hasil produksi yang disimpan di Codespace.
 
-## Menjalankan dashboard agen
-1. Buat API key di [Groq Console](https://console.groq.com/keys), lalu simpan di GitHub repository Codespaces Secret dengan nama `GROQ_API_KEY`. Isi Secret adalah nilai API key yang disalin dari Groq. Jangan kirim key lewat chat atau commit ke Git.
-2. Di Codespace aktif pada root repository, jalankan `node ai-office/server.mjs`.
-3. Buka tab **Ports**, buka port `8787`, lalu jalankan satu perintah produksi di dashboard.
-4. Unduh hasil Markdown setelah kelima tahap selesai.
+Server menyediakan `GET /health`, `GET /api/runs`, `GET /api/runs/:filename`, dan `POST /api/agents/run`.
 
-Server agen memerlukan Node.js 18+ dan tidak perlu install paket tambahan.
+## Aktivasi (satu kali)
+1. Buat API key di [Groq Console](https://console.groq.com/keys), simpan sebagai GitHub Codespaces Secret bernama `GROQ_API_KEY`. Isi Secret adalah nilai API key. Jangan pernah membagikannya di chat atau Git.
+2. Pada Codespace aktif, dari root repository jalankan `node ai-office/server.mjs`.
+3. Buka port `8787` dari tab Ports. Setelah itu semua menu dashboard berada pada satu halaman.
+
+Node.js 18+ diperlukan untuk server agen. Tidak perlu install paket tambahan untuk server ini.
 
 ## Provider
-Default:
-- `AI_API_URL=https://api.groq.com/openai/v1/chat/completions`
-- `AI_MODEL=openai/gpt-oss-120b`
-- `AI_OFFICE_PORT=8787`
+Default endpoint `https://api.groq.com/openai/v1/chat/completions`, model `openai/gpt-oss-120b`, port `8787`. Ketersediaan model dan kuota free-tier dapat berubah; tidak dijamin tanpa batas.
 
-Ketersediaan model dan kuota free-tier dapat berubah. Tidak ada jaminan penggunaan tanpa batas. Jangan aktifkan layanan berbayar tanpa persetujuan pemilik.
-
-## Render scene demo HyperFrames
-Scene sumber ada di `demo/index.html`. Panduan lengkap: [RENDER-DEMO.md](./RENDER-DEMO.md).
-
-CLI HyperFrames pada repository ini memerlukan Node.js **22.19+**, FFmpeg, dan browser headless yang disiapkan melalui `npx hyperframes browser ensure`. Dari root repository:
+## Render MP4
+Scene sumber ada di `demo/index.html`. Untuk merender melalui HyperFrames dibutuhkan Node.js 22.19+, FFmpeg, dan browser HyperFrames:
 ```bash
+npx hyperframes browser ensure
 npx hyperframes render -c ai-office/demo/index.html -o ai-office/demo/kantor-ai-demo.mp4
 ```
-MP4 belum dianggap jadi sebelum perintah tersebut berhasil dan hasilnya diputar ulang. Sesi GitHub connector tidak memiliki terminal Codespaces untuk menjalankan render.
+Pratinjau scene pada dashboard bukan file MP4. MP4 belum dianggap selesai sampai render berhasil dan hasilnya diperiksa.
 
-## Batas kemampuan saat ini
-- Orkestrator memakai satu model yang dipanggil lima kali berurutan; bukan lima model otonom yang berjalan sendiri.
-- Agen belum otomatis membaca analytics/video kanal YouTube, melakukan penelusuran web dan verifikasi sumber langsung, menghasilkan MP4, atau menerbitkan video.
-- Scene demo adalah HTML/GSAP yang disiapkan mengikuti template Blank bawaan HyperFrames; belum dirender atau diuji di browser.
-- Tidak ada video yang diunggah/dijadwalkan tanpa persetujuan pemilik.
+## Batas kemampuan
+- Lima peran dijalankan oleh satu model yang dipanggil berurutan, bukan lima agen independen.
+- Belum otomatis membaca analytics YouTube, melakukan verifikasi web langsung, atau mempublikasikan video.
+- Tidak ada upload/jadwal tayang tanpa persetujuan pemilik.
+- Workflow GitHub Actions memeriksa sintaks dan keberadaan berkas, bukan menguji API provider atau render runtime.
 
 ## Keamanan
-API key hanya boleh berada di Codespaces Secret atau environment server. Jangan taruh key di HTML, browser, Git, screenshot, atau percakapan.
+API key hanya di Codespaces Secret/environment server. Jangan letakkan di HTML, browser, Git, screenshot, atau percakapan.
