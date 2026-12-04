@@ -1,20 +1,22 @@
-# Demo render Kantor AI
+# Render demo Kantor AI
 
-Scene demo dibuat di `ai-office/demo/index.html` dengan pola komposisi HyperFrames yang diambil dari template Blank bawaan CLI: elemen root `data-composition-id`, `data-start`, `data-duration`, `data-width`, `data-height`, timeline GSAP tersimpan pada `window.__timelines["main"]`.
+Scene animasi ada di `ai-office/demo/index.html`. Dashboard utama di `ai-office/agents.html` menyediakan tab **Produksi video** dan tombol **Buat MP4 Demo**. Tombol itu mencoba menyiapkan browser dan menjalankan render otomatis.
 
-## Persyaratan
-- Node.js **22.19 atau lebih baru** (syarat CLI HyperFrames saat ini; server AI Office sendiri memakai Node 18+).
+## Persyaratan render
+- Node.js **22.19 atau lebih baru**.
 - FFmpeg tersedia.
-- Browser headless HyperFrames terpasang: `npx hyperframes browser ensure`.
-- Koneksi internet saat render untuk memuat GSAP dari CDN.
+- CLI HyperFrames dapat dijalankan dari root repository.
+- Browser headless HyperFrames; dashboard mencoba menyiapkannya dengan `npx hyperframes browser ensure`.
+- Koneksi internet untuk mengunduh browser/dependensi dan memuat GSAP dari CDN.
 
-## Render dari root repository
-Jalankan:
+## Render manual bila diperlukan
+Dari root repository:
 ```bash
+npx hyperframes browser ensure
 npx hyperframes render -c ai-office/demo/index.html -o ai-office/demo/kantor-ai-demo.mp4
 ```
 
-Jika CLI belum tersedia di lingkungan, gunakan versi CLI yang cocok dengan repository. Jangan jalankan `npx hyperframes init` di root repository ini karena itu akan membuat proyek baru yang tidak diperlukan.
+Jangan jalankan `npx hyperframes init` di root repository ini; proyek HyperFrames sudah ada.
 
 ## Status
-Berkas HTML adalah scene sumber yang sudah disiapkan. MP4 **belum dihasilkan atau diuji** karena sesi GitHub ini tidak menyediakan akses terminal Codespaces untuk menjalankan browser/FFmpeg. Setelah render, periksa MP4 dari awal sampai akhir sebelum dipakai atau diunggah.
+HTML scene sudah disimpan di GitHub. MP4 belum dianggap selesai sampai render benar-benar berhasil dan hasilnya diputar ulang. Sesi GitHub connector tidak memiliki terminal Codespaces untuk menjalankan browser/FFmpeg. Jika dashboard menampilkan error, baca detail di tab Produksi video atau jalankan perintah manual di atas.
