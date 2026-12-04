@@ -21,6 +21,7 @@ Kantor produksi AI YouTube pribadi yang nyaman dipakai dari HP, mempertahankan i
 - Pengguna sudah membuat dan menyimpan secret `GROQ_API_KEY` di GitHub Codespaces.
 - Pengguna sudah menjalankan ulang/restart Codespace `urban orbit`.
 - Konfirmasi pengguna tercatat dalam percakapan 2026-12-04 sekitar 18:39 UTC: “sudah tersimpan” dan “sudah saya jalankan”.
+- Pengguna kemudian menekan **Stop codespace** pada `urban orbit` (dikonfirmasi 2026-12-04 sekitar 19:02 UTC). Ini mematikan mesin Codespace dan server di dalamnya. Langkah operasional selanjutnya adalah membuka kembali Codespace `urban orbit`; jangan menganggap server hidup saat Codespace berhenti.
 - Jangan minta pengguna membuat API key lagi, menyalin key, menyimpan secret lagi, atau mengulang restart sebagai langkah awal.
 - Secret tidak boleh diminta lewat chat dan tidak boleh dimasukkan ke Git.
 
@@ -56,7 +57,7 @@ Kantor produksi AI YouTube pribadi yang nyaman dipakai dari HP, mempertahankan i
 - Node 18+ untuk server agen; Node 22.19+ dan FFmpeg untuk render HyperFrames.
 
 ## Langkah kerja berikutnya — jangan ulang setup secret
-1. Temukan cara memverifikasi server/port Codespace aktif tanpa meminta pengguna mengulang pembuatan secret.
+1. Pengguna harus membuka kembali Codespace `urban orbit` yang sebelumnya dihentikan; gunakan link IDE Codespace yang sudah diketahui: https://urban-orbit-jrwrw967v5w52q4x.github.dev/ .
 2. Jika server hidup, buka dashboard melalui forwarded port 8787 dan jalankan satu tes ringan; cek `/health`, `configured:true`, lima agen, dan laporan.
 3. Jika server tidak hidup, diagnosa log `ai-office/logs/server.log` atau konfigurasi Codespace; jangan menebak.
 4. Setelah runtime lolos, lanjutkan integrasi YouTube Analytics dan produksi video konten lengkap dengan persetujuan sebelum publikasi.
