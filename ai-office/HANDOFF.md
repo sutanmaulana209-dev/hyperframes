@@ -85,3 +85,21 @@ Kirim kalimat ini:
 **"Lanjutkan proyek Kantor AI YouTube dari HANDOFF.md di repository hyperframes, branch ai-office-setup. Baca catatan terakhir dulu dan teruskan dari pekerjaan yang belum selesai tanpa mengulang."**
 
 Asisten harus membaca dokumen ini dari GitHub sebelum bertanya ulang. Jika konteks percakapan lama tidak tersedia, dokumen ini adalah sumber status proyek yang harus diutamakan.
+
+## Update 2026-12-05 — fokus agen AI yang benar-benar bekerja
+
+Prioritas proyek sekarang bukan simulasi kantor, melainkan workflow agen YouTube yang dapat dijalankan.
+File baru/diubah:
+- `ai-office/server.mjs`: server HTTP memakai endpoint OpenAI-compatible (default Groq), menyediakan `GET /` dan `GET /agents.html` untuk dashboard, `GET /health`, `POST /api/chat`, dan `POST /api/agents/run`.
+- `ai-office/agents.html`: dashboard mobile untuk memasukkan satu perintah dan menjalankan lima agen secara berurutan.
+- `ai-office/.env.example`: variabel `GROQ_API_KEY`, `AI_API_URL`, `AI_MODEL`, `AI_OFFICE_PORT`.
+Agen: Peneliti, Penulis Naskah, Produser Visual, Editor/Pemeriksa, Strategi YouTube.
+Default endpoint/model: Groq-compatible `https://api.groq.com/openai/v1/chat/completions`, model `openai/gpt-oss-120b`. Free-tier availability and model availability can change; check provider dashboard.
+Required next steps:
+1. User creates a provider API key (suggested Groq free tier) and adds it as Codespaces Secret named `GROQ_API_KEY`; never paste key into chat or commit it.
+2. Start server from Codespaces terminal in repository root with `node ai-office/server.mjs` (no package install required; Node 18+ fetch support).
+3. Open forwarded port 8787; dashboard root route should appear.
+4. Test `/health`, then run a small topic through the five agents.
+5. Fix runtime errors and only then call the agent system operational.
+Important: this is an orchestrator calling one model five times in sequence, not five independent autonomous model instances. It does not yet fetch the user's YouTube analytics/channel data automatically, render video, or publish. It generates draft production outputs for review.
+No API key is installed and no runtime test has been performed. Do not claim the system is running until tested.
