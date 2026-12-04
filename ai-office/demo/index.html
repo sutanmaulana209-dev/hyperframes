@@ -62,6 +62,7 @@ tl.to(".tag",{scale:1.06,duration:0.35,stagger:0.12,repeat:2,yoyo:true,ease:"sin
 tl.to(".header",{y:-8,duration:0.5,ease:"sine.inOut"},10.5);
 window.__timelines["main"]=tl;
 tl.seek(0);
+if (new URLSearchParams(location.search).has("preview")) tl.play();
 </script>
 </body>
 </html>
