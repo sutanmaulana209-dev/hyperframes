@@ -1,0 +1,37 @@
+name: Render AI Office demo video
+on:
+  push:
+    branches: [ai-office-setup]
+    paths:
+      - "ai-office/demo/**"
+      - ".github/workflows/ai-office-render-demo.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.19"
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Prepare HyperFrames CLI and browser
+        run: npx --yes hyperframes browser ensure
+      - name: Render MP4
+        run: npx --yes hyperframes render -c ai-office/demo/index.html -o ai-office/demo/kantor-ai-demo.mp4
+      - name: Verify MP4
+        run: |
+          test -s ai-office/demo/kantor-ai-demo.mp4
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 ai-office/demo/kantor-ai-demo.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kantor-ai-demo-mp4
+          path: ai-office/demo/kantor-ai-demo.mp4
+          if-no-files-found: error
+          retention-days: 14
