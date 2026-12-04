@@ -74,7 +74,7 @@ const server = http.createServer(async (req, res) => {
     const text = (data.content || [])
       .filter(item => item.type === "text")
       .map(item => item.text)
-      .join("\\n");
+      .join("\n");
 
     res.writeHead(200).end(JSON.stringify({ text, model: data.model, usage: data.usage }));
   } catch (error) {
