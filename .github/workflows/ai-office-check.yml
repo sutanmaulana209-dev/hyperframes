@@ -1,0 +1,20 @@
+name: AI Office server check
+on:
+  push:
+    branches: [ai-office-setup]
+    paths:
+      - "ai-office/**"
+      - ".github/workflows/ai-office-check.yml"
+  workflow_dispatch:
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check server JavaScript syntax
+        run: node --check ai-office/server.mjs
+      - name: Check dashboard files exist
+        run: test -s ai-office/agents.html && test -s ai-office/README.md && test -s ai-office/HANDOFF.md
