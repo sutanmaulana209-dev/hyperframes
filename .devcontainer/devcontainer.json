@@ -1,0 +1,12 @@
+{
+  "name": "Kantor AI YouTube",
+  "postStartCommand": "bash ai-office/start.sh",
+  "forwardPorts": [8787],
+  "portsAttributes": {
+    "8787": {
+      "label": "Kantor AI YouTube",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    }
+  }
+}
