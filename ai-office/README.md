@@ -30,3 +30,13 @@ Membangun alur produksi video YouTube yang hemat biaya dan bisa dijalankan berta
 
 ## Cara bekerja bersama
 Pengguna cukup memberi arahan di percakapan ChatGPT. Jika suatu langkah memerlukan tindakan di perangkat atau akun eksternal yang tidak dapat dilakukan melalui konektor, ChatGPT akan menjelaskan satu langkah paling kecil yang diperlukan.
+
+
+## Integrasi Claude API (opsional)
+Claude API dapat dipakai sebagai agen penulis/reviewer melalui server lokal yang terpisah dari UI HyperFrames.
+
+- Simpan `ANTHROPIC_API_KEY` sebagai GitHub Codespaces Secret atau environment variable server.
+- Jangan menaruh API key di source code, browser, commit, atau percakapan.
+- API Claude ditagih terpisah dari langganan Claude chat; API key tidak menambah jatah pesan Claude gratis.
+- Server contoh berada di `ai-office/server.mjs`; endpoint `GET /health` memeriksa konfigurasi dan `POST /api/claude` menerima prompt.
+- Tidak ada key yang ditambahkan atau dibuat otomatis. Integrasi baru aktif setelah pemilik akun mengatur secret sendiri.
