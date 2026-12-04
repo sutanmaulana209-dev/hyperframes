@@ -136,3 +136,11 @@ Langkah pemilik paling ringkas:
 1. Pastikan Codespaces Secret `GROQ_API_KEY` sudah ditambahkan.
 2. Jalankan satu kali dari terminal root repo di Codespace: `node ai-office/server.mjs`.
 3. Buka port 8787. Gunakan halaman itu untuk semua fitur; tidak perlu pindah-pindah halaman lagi.
+
+
+### Pengurangan langkah manual — startup otomatis Codespaces
+
+- Ditambahkan `.devcontainer/devcontainer.json` dengan `postStartCommand` untuk menjalankan server Kantor AI, port 8787 otomatis diteruskan, dan visibilitas port privat.
+- Ditambahkan `ai-office/start.sh` untuk memulai server di latar belakang dan menghindari proses ganda bila health endpoint sudah aktif.
+- Codespace lama mungkin perlu **Rebuild Container** satu kali agar konfigurasi devcontainer baru berlaku. Setelah itu server seharusnya otomatis mulai setiap container start.
+- Ini belum diuji di Codespace aktif; jangan menyatakan auto-start sudah terbukti sampai health endpoint di port 8787 berhasil dicek.
