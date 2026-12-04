@@ -66,3 +66,37 @@ Workflow `.github/workflows/ai-office-check.yml` menjalankan `node --check` dan 
 
 ## Prompt chat baru
 "Lanjutkan proyek Kantor AI YouTube dari HANDOFF.md di repository hyperframes, branch ai-office-setup. Baca catatan terakhir dulu dan teruskan dari pekerjaan yang belum selesai tanpa mengulang."
+
+
+## Update 2026-12-05 — dashboard terpadu satu halaman
+
+Dashboard utama sekarang menggabungkan:
+- Beranda dengan pintasan fitur dan laporan terbaru.
+- Tab Tim AI untuk menjalankan lima tahap dan mengunduh Markdown.
+- Tab Kantor yang memuat simulasi melalui `/office.html`.
+- Tab Produksi Video dengan pratinjau scene dan tombol satu kali klik untuk mencoba render MP4.
+- Daftar laporan dari folder `ai-office/runs/`.
+
+Perubahan server:
+- Melayani `/office.html` dan `/demo/index.html` agar iframe dashboard dapat memuat simulasi dan scene.
+- Menambahkan `GET /api/runs` dan `GET /api/runs/:filename` untuk daftar dan membaca laporan yang telah dibuat.
+- Menambahkan `GET /api/video/status`, `POST /api/video/render`, dan `GET /video/demo`.
+- Render otomatis mencoba `npx hyperframes browser ensure`, kemudian render MP4 ke `ai-office/demo/kantor-ai-demo.mp4`.
+- Render membutuhkan Node.js 22.19+, FFmpeg, CLI HyperFrames, dan browser. Server agen saja cukup Node 18+.
+- Belum ada bukti runtime dashboard atau MP4 karena belum dijalankan dari terminal Codespace. Tombol render hanya disiapkan; jangan menyatakan MP4 sudah ada.
+
+Berkas terbaru:
+- `ai-office/agents.html`: dashboard terpadu mobile.
+- `ai-office/server.mjs`: server dengan routes laporan dan render.
+- `ai-office/README.md`: petunjuk dashboard satu pintu.
+
+Commit dashboard/server:
+- Server routes: `2cb562f8ad14ed052d25d306899249ad0167c792`
+- UI tombol render: `514aaf11ebdf67f6f43ead8a383274f7bd819ace`
+- README: `14d96662ab2aba818d6f411d9c0149fcadc1bffd`
+
+Langkah aktivasi yang masih dibutuhkan:
+1. Pastikan secret `GROQ_API_KEY` sudah disimpan di Codespaces Secrets (nilai key Groq, bukan nama secret).
+2. Di Codespace `urban orbit`, jalankan server dari root repo: `node ai-office/server.mjs`.
+3. Buka port 8787 satu kali; setelah itu gunakan tab dashboard yang sama.
+4. Uji tim AI dan tombol render. Jika Codespace menggunakan Node di bawah 22.19, render MP4 akan memberi pesan versi Node yang perlu diperbarui.
