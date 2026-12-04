@@ -1,22 +1,57 @@
 <!doctype html>
 <html lang="id">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kantor AI YouTube</title>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kantor AI YouTube</title>
 <style>
-:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101827;color:#edf2f7}*{box-sizing:border-box}body{margin:0;padding:20px;max-width:900px;margin:auto}.panel{background:#1b293b;border:1px solid #34445a;border-radius:16px;padding:18px;margin:14px 0}h1{font-size:26px;margin:0 0 6px}.muted{color:#a8b7ca}label{display:block;margin:12px 0 6px}textarea{width:100%;background:#0e1725;color:#fff;border:1px solid #44566e;border-radius:10px;padding:12px;font:inherit;min-height:115px;resize:vertical}button{background:#4f8cff;color:white;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px;margin:12px 8px 0 0}button.secondary{background:#33465f}button:disabled{opacity:.5}.status{padding:10px;border-radius:10px;background:#0e1725;margin-top:12px}.agent{border-left:3px solid #4f8cff;padding:10px 14px;margin:12px 0;background:#142235;border-radius:8px;white-space:pre-wrap;line-height:1.55}.agent h3{margin:0 0 8px}.error{color:#ffb4b4}.small{font-size:13px}
+:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0c1523;color:#edf3fc;--panel:#17263a;--line:#31455f;--muted:#a9bad0;--accent:#69d9d0;--blue:#528fff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#294667,#0c1523 60%)}header{max-width:1080px;margin:auto;padding:22px 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:14px}h1{font-size:clamp(22px,5vw,30px);margin:0}header p{margin:4px 0;color:var(--muted);font-size:14px}.pill{border:1px solid #42645f;color:#a4f0dc;border-radius:30px;padding:7px 10px;font-size:12px;white-space:nowrap}
+main{max-width:1080px;margin:auto;padding:10px 18px 38px}.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 16px}.nav button,.action{border:1px solid var(--line);border-radius:12px;background:#1a2b41;color:#eaf2ff;padding:13px 10px;font:inherit;font-weight:700;cursor:pointer}.nav button.active{background:#20534f;border-color:#68d9d0;color:#cafff2}.view{display:none}.view.active{display:block}.panel{background:linear-gradient(145deg,#1a2b41,#142237);border:1px solid var(--line);border-radius:17px;padding:17px;margin:12px 0}.panel h2{margin:0 0 7px;font-size:19px}.muted{color:var(--muted)}.small{font-size:13px}label{display:block;margin:14px 0 6px;font-size:14px;font-weight:650}textarea{width:100%;min-height:95px;resize:vertical;background:#0c1727;color:#fff;border:1px solid #405572;border-radius:11px;padding:12px;font:inherit;line-height:1.5}button:disabled{opacity:.5;cursor:wait}.action{background:#3479d9;border:0;margin:12px 8px 0 0}.action.secondary{background:#2b405b;border:1px solid #4a627f}.status{margin-top:12px;background:#0d1929;border:1px solid #344963;border-radius:11px;padding:11px;white-space:pre-wrap}.error{color:#ffb8b8}.agent{background:#102036;border:1px solid #304762;border-left:4px solid #5a9dff;border-radius:11px;padding:13px;margin:12px 0;white-space:pre-wrap;line-height:1.55;overflow-wrap:anywhere}.agent h3{margin:0 0 8px;font-size:16px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tile{padding:13px;background:#102036;border:1px solid #304762;border-radius:12px}.tile b{display:block;margin-bottom:4px}.tile span{font-size:13px;color:var(--muted)}iframe{width:100%;height:min(72vh,760px);min-height:500px;border:1px solid var(--line);border-radius:14px;background:#101827}.video{width:100%;border-radius:12px;background:#05080d;margin-top:12px}.hidden{display:none!important}a{color:#91c5ff}.hint{font-size:13px;color:var(--muted);line-height:1.55}
+@media(max-width:650px){header{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.nav button{font-size:13px;padding:11px 5px}main{padding-left:12px;padding-right:12px}.panel{padding:14px}iframe{min-height:460px;height:68vh}}
 </style></head>
 <body>
-<h1>🏢 Kantor AI YouTube</h1><div class="muted">Satu perintah untuk lima agen produksi. Hasil disimpan sebagai berkas Markdown dan bisa diunduh.</div>
-<div class="panel">
-<div id="health" class="muted">Memeriksa koneksi agen…</div>
-<label for="channel">Konteks kanal</label><textarea id="channel">Kembangkan kanal YouTube yang sudah ada. Jangan mengganti identitas kanal atau menyarankan menghapus video lama. Utamakan pertumbuhan organik dan bertahap. Jika data kanal tidak diberikan, jangan mengarang analitik atau performanya.</textarea>
-<label for="topic">Perintah untuk tim</label><textarea id="topic" placeholder="Contoh: Buat paket produksi video sejarah Perpustakaan Alexandria berdurasi 10 menit, gaya dokumenter sinematik."></textarea>
-<button id="run">Jalankan 5 Agen</button><button id="download" class="secondary" hidden>Unduh hasil (.md)</button>
-<div id="status" class="status" hidden></div></div>
-<section id="results"></section>
+<header><div><h1>🏢 Kantor AI YouTube</h1><p>Satu dashboard untuk tim AI, kantor animasi, dan produksi video.</p></div><div id="connection" class="pill">Memeriksa server…</div></header>
+<main>
+<nav class="nav" aria-label="Menu utama">
+<button class="active" data-view="agents">🤖 Tim AI</button>
+<button data-view="office">🏢 Kantor</button>
+<button data-view="video">🎬 Produksi Video</button>
+</nav>
+<section id="agents" class="view active">
+<div class="panel"><h2>Jalankan tim produksi</h2><p class="muted small">Satu perintah akan melewati lima tahap: riset, naskah, storyboard, pemeriksaan, dan strategi YouTube.</p>
+<label for="channel">Konteks kanal</label><textarea id="channel">Kembangkan kanal YouTube yang sudah ada. Pertahankan tema dan identitas kanal, jangan menyarankan menghapus video lama. Utamakan pertumbuhan organik dan bertahap. Jika data kanal tidak tersedia, jangan mengarang analitik.</textarea>
+<label for="topic">Apa yang harus dikerjakan tim?</label><textarea id="topic" placeholder="Contoh: Buat paket produksi video 8 menit tentang manfaat hutan mangrove, dengan gaya dokumenter yang menarik."></textarea>
+<button id="run" class="action">Jalankan 5 Agen</button><button id="download" class="action secondary hidden">Unduh laporan</button><div id="agentStatus" class="status hidden"></div></div>
+<div id="results"></div>
+</section>
+<section id="office" class="view">
+<div class="panel"><h2>Aktivitas kantor</h2><p class="muted small">Lihat simulasi divisi, karakter bergerak, studio, kantin, dan lounge.</p><iframe src="/office.html" title="Simulasi kantor AI"></iframe></div>
+</section>
+<section id="video" class="view">
+<div class="panel"><h2>Produksi video demo kantor</h2><p class="muted small">Buat video MP4 animasi kantor 12 detik dari scene HyperFrames yang sudah disiapkan.</p>
+<div id="renderStatus" class="status">Memeriksa status render…</div>
+<button id="render" class="action">Buat MP4 Demo</button>
+<p class="hint">Render membutuhkan Node.js 22.19+, FFmpeg, dan browser HyperFrames. Dashboard akan mencoba menyiapkan browser dan menjalankan render otomatis. Jika lingkungan Codespace belum memenuhi syarat, pesan kesalahan akan ditampilkan di sini.</p>
+<video id="demoVideo" class="video hidden" controls playsinline></video>
+<a id="videoLink" class="hidden" href="/video/demo" download="kantor-ai-demo.mp4">Simpan MP4 ke HP</a>
+</div>
+<div class="panel"><h2>Alur video berikutnya</h2><div class="grid">
+<div class="tile"><b>1. Naskah</b><span>Gunakan hasil Tim AI sebagai bahan produksi.</span></div>
+<div class="tile"><b>2. Storyboard</b><span>Rincian adegan, narasi, dan arahan visual.</span></div>
+<div class="tile"><b>3. Render & QC</b><span>Render MP4, lalu periksa hasil sebelum dipakai.</span></div>
+</div><p class="hint">Saat ini tombol render membuat demo kantor, belum otomatis mengubah setiap naskah menjadi video YouTube lengkap. Itu tahap pengembangan berikutnya.</p></div>
+</section>
+</main>
 <script>
-const health=document.querySelector('#health'),status=document.querySelector('#status'),results=document.querySelector('#results'),run=document.querySelector('#run'),download=document.querySelector('#download');
+const $=s=>document.querySelector(s);
+document.querySelectorAll('.nav button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===btn.dataset.view));if(btn.dataset.view==='video')refreshRenderStatus();}));
 let latestMarkdown='';
-fetch('/health').then(r=>r.json()).then(d=>{health.textContent=d.configured?'✓ Server aktif · '+d.provider+' · '+d.model+' · '+d.agents.length+' agen':'⚠ Server aktif, tetapi API key belum dipasang.';}).catch(()=>{health.textContent='Server belum aktif. Jalankan server AI Office terlebih dahulu.';});
-download.addEventListener('click',()=>{if(!latestMarkdown)return;const blob=new Blob([latestMarkdown],{type:'text/markdown;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='paket-produksi-youtube.md';a.click();URL.revokeObjectURL(url);});
-run.addEventListener('click',async()=>{const topic=document.querySelector('#topic').value.trim();if(!topic){status.hidden=false;status.textContent='Isi perintah terlebih dahulu.';return;}run.disabled=true;download.hidden=true;results.replaceChildren();status.hidden=false;status.classList.remove('error');status.textContent='Agen 1/5 mulai bekerja. Proses berjalan berurutan; mohon tunggu…';try{const response=await fetch('/api/agents/run',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({topic,channelContext:document.querySelector('#channel').value})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Permintaan gagal');latestMarkdown=data.markdown||'';status.textContent='Selesai: '+data.completedAgents+' agen. Berkas tersimpan di '+data.savedFile+'. Unduh salinan untuk disimpan di HP.';download.hidden=!latestMarkdown;for(const item of data.results){const article=document.createElement('article');article.className='agent';const heading=document.createElement('h3');heading.textContent=item.agent;const body=document.createElement('div');body.textContent=item.output;article.append(heading,body);results.append(article);}}catch(e){status.textContent=e.message;status.classList.add('error');}finally{run.disabled=false;}});
+async function checkHealth(){try{const r=await fetch('/health');const d=await r.json();$('#connection').textContent=d.configured?'● AI tersambung':'● Server aktif · API key belum dipasang';}catch{$('#connection').textContent='● Server belum aktif';}}
+checkHealth();
+$('#run').addEventListener('click',async()=>{const topic=$('#topic').value.trim();if(!topic){$('#agentStatus').classList.remove('hidden');$('#agentStatus').textContent='Tulis perintah untuk tim terlebih dahulu.';return;}$('#run').disabled=true;$('#download').classList.add('hidden');$('#results').replaceChildren();$('#agentStatus').classList.remove('hidden','error');$('#agentStatus').textContent='Lima agen sedang bekerja secara berurutan. Mohon tunggu…';try{const r=await fetch('/api/agents/run',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({topic,channelContext:$('#channel').value})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Permintaan gagal');latestMarkdown=d.markdown||'';$('#agentStatus').textContent='Selesai: '+d.completedAgents+' agen. Hasil tersimpan di '+d.savedFile+'. Unduh laporan agar tersimpan di HP.';$('#download').classList.toggle('hidden',!latestMarkdown);for(const item of d.results){const article=document.createElement('article');article.className='agent';const h=document.createElement('h3');h.textContent=item.agent;const p=document.createElement('div');p.textContent=item.output;article.append(h,p);$('#results').append(article);}}catch(e){$('#agentStatus').textContent=e.message;$('#agentStatus').classList.add('error');}finally{$('#run').disabled=false;}});
+$('#download').addEventListener('click',()=>{if(!latestMarkdown)return;const a=document.createElement('a'),u=URL.createObjectURL(new Blob([latestMarkdown],{type:'text/markdown;charset=utf-8'}));a.href=u;a.download='paket-produksi-youtube.md';a.click();URL.revokeObjectURL(u);});
+async function refreshRenderStatus(){try{const r=await fetch('/api/video/status'),d=await r.json();$('#renderStatus').textContent=d.message+(d.status==='running'?' Proses sedang berjalan…':'');if(d.status==='failed')$('#renderStatus').classList.add('error');else $('#renderStatus').classList.remove('error');if(d.ready){$('#demoVideo').src='/video/demo';$('#demoVideo').classList.remove('hidden');$('#videoLink').classList.remove('hidden');}if(d.log&&d.status==='failed')$('#renderStatus').textContent+='\n'+d.log.slice(-2500);return d;}catch(e){$('#renderStatus').textContent='Tidak dapat memeriksa status render: '+e.message;return null;}}
+let renderTimer=null;
+$('#render').addEventListener('click',async()=>{ $('#render').disabled=true;$('#renderStatus').classList.remove('error');$('#renderStatus').textContent='Memulai render…';try{const r=await fetch('/api/video/render',{method:'POST'}),d=await r.json();if(!r.ok)throw new Error(d.error||'Tidak bisa memulai render');$('#renderStatus').textContent=d.message;if(renderTimer)clearInterval(renderTimer);renderTimer=setInterval(async()=>{const s=await refreshRenderStatus();if(s&&s.status!=='running'){clearInterval(renderTimer);renderTimer=null;$('#render').disabled=false;}},4000);}catch(e){$('#renderStatus').textContent=e.message;$('#renderStatus').classList.add('error');$('#render').disabled=false;}});
+refreshRenderStatus();
 </script></body></html>
