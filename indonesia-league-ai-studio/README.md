@@ -22,6 +22,7 @@ Kantor produksi semi-otomatis untuk channel YouTube INDONESIA LEAGUE.
 | 04 | STORYPULSE | Hook, judul awal, naskah narasi, storyboard, pembagian adegan, dan subtitle. |
 | 05 | PIXELFORGE | Arahan visual, konsistensi animasi, detail objek, kamera, transisi, serta produksi HyperFrames. |
 | 06 | GROWTHCORE | Analisis performa, ide optimasi judul/thumbnail, retensi, dan pertumbuhan subscriber. |
+| 07 | CONTENTLAB | Mengembangkan ide konten baru dan seri lanjutan dari video yang sudah ada; menyusun kalender konten, sudut bahasan, format eksperimen, dan paket konsep untuk ditinjau ATLAS. |
 
 ## Alur kerja wajib
 
@@ -30,11 +31,13 @@ Kantor produksi semi-otomatis untuk channel YouTube INDONESIA LEAGUE.
 3. FACTFORGE mengumpulkan sumber dan menandai klaim yang belum terverifikasi.
 4. STORYPULSE membuat naskah dan storyboard.
 5. PIXELFORGE membuat arahan visual yang mengikuti pedoman gaya channel.
-6. GROWTHCORE menyiapkan metadata dan rekomendasi distribusi berdasarkan data yang tersedia.
-7. ATLAS menyajikan paket tinjauan kepada pemilik.
-8. Pemilik menyetujui, meminta revisi, atau menolak.
-9. Hanya setelah persetujuan eksplisit, video boleh dipindahkan ke tahap unggah/jadwal. Persetujuan naskah saja bukan persetujuan publikasi video final.
-10. Setelah tayang, GROWTHCORE mengevaluasi performa dan memberi rekomendasi untuk episode berikutnya.
+6. CONTENTLAB mengembangkan kalender dan konsep episode baru maupun lanjutan dari katalog video yang sudah ada, tanpa mengubah video lama.
+7. PIXELFORGE membuat arahan visual yang mengikuti pedoman gaya channel.
+8. GROWTHCORE menyiapkan metadata dan rekomendasi distribusi berdasarkan data yang tersedia.
+9. ATLAS menyajikan paket tinjauan kepada pemilik.
+10. Pemilik menyetujui, meminta revisi, atau menolak.
+11. Hanya setelah persetujuan eksplisit, video boleh dipindahkan ke tahap unggah/jadwal. Persetujuan naskah saja bukan persetujuan publikasi video final.
+12. Setelah tayang, GROWTHCORE mengevaluasi performa dan memberi rekomendasi untuk episode berikutnya.
 
 ## Gerbang persetujuan publikasi
 
@@ -52,6 +55,12 @@ Status proyek:
 - REJECTED
 
 Hanya pemilik channel yang dapat menetapkan APPROVED_TO_PUBLISH. Status ini berlaku untuk satu versi video final tertentu. Jika file video berubah setelah disetujui, persetujuan harus diminta ulang.
+
+## Kesejahteraan dan tata ruang kantor virtual
+
+Kantor virtual memiliki area kerja untuk tujuh tim, ruang rapat/briefing, **kantin karyawan**, dan **ruang santai**. Kantin dan ruang santai menjadi area rehat; karakter AI boleh berpindah ke sana saat status tugas menunjukkan jeda/istirahat. Tampilan aktivitas harus mengikuti status tugas yang benar-benar tercatat. Animasi karakter yang tidak terhubung ke pekerjaan nyata wajib diberi label DEMO atau SIMULASI, bukan ditampilkan seolah-olah agen sedang bekerja sungguhan.
+
+Kebijakan kerja: jeda dan istirahat adalah bagian dari desain kantor. Tidak boleh membuat klaim bahwa agen bekerja terus-menerus atau 24/7 jika tidak ada proses yang benar-benar berjalan.
 
 ## Struktur folder yang disarankan
 
