@@ -16,14 +16,16 @@ jobs:
           node-version: 20
       - name: Check server JavaScript syntax
         run: node --check ai-office/server.mjs
-      - name: Check unified dashboard files
+      - name: Check dashboard and server routes
         run: |
           test -s ai-office/agents.html
           test -s ai-office/office.html
           test -s ai-office/demo/index.html
           test -s ai-office/README.md
           test -s ai-office/HANDOFF.md
-          grep -q '/api/runs' ai-office/agents.html
-          grep -q '/office.html' ai-office/server.mjs
-          grep -q '/demo/index.html' ai-office/server.mjs
-          grep -q 'data-composition-id="main"' ai-office/demo/index.html
+          grep -q 'data-tab="team"' ai-office/agents.html
+          grep -q 'data-tab="office"' ai-office/agents.html
+          grep -q 'data-tab="video"' ai-office/agents.html
+          grep -q '"/api/runs"' ai-office/server.mjs
+          grep -q '"/api/video/render"' ai-office/server.mjs
+          grep -q 'window.__timelines\["main"\]' ai-office/demo/index.html
