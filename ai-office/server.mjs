@@ -129,37 +129,6 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (req.method === "GET" && url.pathname === "/api/runs") {
-    try {
-      const files = await readdir(join(ROOT, "runs"));
-      const runs = await Promise.all(files.filter(name => /^[0-9TZ-]+-[a-z0-9-]+\\.md$/.test(name)).map(async filename => {
-        const content = await readFile(join(ROOT, "runs", filename), "utf8");
-        const topic = content.match(/\\*\\*Topik:\\*\\* (.+)/)?.[1] || filename;
-        return { filename, topic };
-      }));
-      runs.sort((a, b) => b.filename.localeCompare(a.filename));
-      send(res, 200, { runs });
-    } catch {
-      send(res, 200, { runs: [] });
-    }
-    return;
-  }
-
-  if (req.method === "GET" && url.pathname.startsWith("/api/runs/")) {
-    const filename = decodeURIComponent(url.pathname.slice("/api/runs/".length));
-    if (!/^[0-9TZ-]+-[a-z0-9-]+\\.md$/.test(filename)) {
-      send(res, 400, { error: "Nama laporan tidak valid." });
-      return;
-    }
-    try {
-      const content = await readFile(join(ROOT, "runs", filename), "utf8");
-      res.writeHead(200, { "content-type": "text/markdown; charset=utf-8", "content-disposition": `inline; filename="${filename}"` }).end(content);
-    } catch {
-      send(res, 404, { error: "Laporan tidak ditemukan." });
-    }
-    return;
-  }
-
   if (req.method === "GET" && url.pathname === "/api/video/status") {
     let ready = false;
     try { await readFile(DEMO_OUTPUT); ready = true; } catch {}
