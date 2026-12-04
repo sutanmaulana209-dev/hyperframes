@@ -12,11 +12,8 @@ Dashboard terpadu untuk mengelola tim AI, melihat simulasi kantor, membuat demo 
 
 ## Aktivasi awal (satu kali)
 1. Buat API key di [Groq Console](https://console.groq.com/keys), lalu simpan di GitHub Codespaces Secret dengan nama `GROQ_API_KEY`. Isi Secret adalah nilai key dari Groq. Jangan kirim key melalui chat atau commit ke Git.
-2. Di Codespace aktif `urban orbit`, buka terminal pada root repository dan jalankan:
-   ```bash
-   node ai-office/server.mjs
-   ```
-3. Buka port `8787` dari tab Ports. Gunakan alamat itu sebagai dashboard Kantor AI.
+2. Konfigurasi `.devcontainer/devcontainer.json` sekarang memulai server otomatis saat Codespace dimulai dan meneruskan port privat 8787. Helper `ai-office/start.sh` mencegah server ganda.
+3. Perubahan konfigurasi devcontainer mungkin perlu diterapkan dengan **Rebuild Container** satu kali pada Codespace yang sudah ada. Setelah itu server otomatis hidup setiap Codespace dimulai; tidak perlu mengetik perintah terminal setiap hari.
 
 Setelah server berjalan, pekerjaan harian dilakukan dari satu halaman dashboard. Server agen memerlukan Node.js 18+ dan tidak perlu install paket tambahan.
 
