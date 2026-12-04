@@ -1,4 +1,5 @@
 import http from "node:http";
+import { spawn } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,6 +10,9 @@ const API_KEY = process.env.GROQ_API_KEY || process.env.OPENAI_API_KEY || "";
 const API_URL = process.env.AI_API_URL || "https://api.groq.com/openai/v1/chat/completions";
 const MODEL = process.env.AI_MODEL || "openai/gpt-oss-120b";
 const MAX_BODY = 64 * 1024;
+const REPO_ROOT = join(ROOT, "..");
+const DEMO_OUTPUT = join(ROOT, "demo", "kantor-ai-demo.mp4");
+let renderState = { status: "not_started", message: "Video demo belum dirender.", updatedAt: null, log: "" };
 
 const agents = [
   { id: "research", name: "Peneliti", task: "Riset topik secara terstruktur. Pisahkan fakta yang diketahui, konteks, klaim yang perlu diverifikasi, dan sumber rujukan yang perlu dibuka. Jangan mengarang kutipan, tautan, atau sumber." },
