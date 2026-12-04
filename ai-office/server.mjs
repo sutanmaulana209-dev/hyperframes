@@ -13,6 +13,7 @@ const MAX_BODY = 64 * 1024;
 const REPO_ROOT = join(ROOT, "..");
 const DEMO_OUTPUT = join(ROOT, "demo", "kantor-ai-demo.mp4");
 let renderState = { status: "not_started", message: "Video demo belum dirender.", updatedAt: null, log: "" };
+let agentRunInProgress = false;
 
 const agents = [
   { id: "research", name: "Peneliti", task: "Riset topik secara terstruktur. Pisahkan fakta yang diketahui, konteks, klaim yang perlu diverifikasi, dan sumber rujukan yang perlu dibuka. Jangan mengarang kutipan, tautan, atau sumber." },
@@ -25,7 +26,6 @@ const agents = [
 function send(res, status, data) {
   res.writeHead(status, {
     "content-type": "application/json; charset=utf-8",
-    "access-control-allow-origin": "*",
     "cache-control": "no-store"
   });
   res.end(JSON.stringify(data));
@@ -65,16 +65,22 @@ function toMarkdown(topic, model, results) {
 }
 
 const server = http.createServer(async (req, res) => {
-  if (req.method === "OPTIONS") {
-    res.writeHead(204, {
-      "access-control-allow-origin": "*",
-      "access-control-allow-methods": "GET,POST,OPTIONS",
-      "access-control-allow-headers": "content-type"
-    }).end();
-    return;
-  }
-
   const url = new URL(req.url || "/", "http://localhost");
+
+  // Dashboard requests are same-origin. Reject cross-origin writes to protect the
+  // private Codespaces API and avoid exposing the user's provider quota.
+  if (req.method === "POST" && req.headers.origin) {
+    try {
+      const origin = new URL(req.headers.origin);
+      if (origin.host !== req.headers.host) {
+        send(res, 403, { error: "Permintaan lintas situs ditolak." });
+        return;
+      }
+    } catch {
+      send(res, 403, { error: "Origin permintaan tidak valid." });
+      return;
+    }
+  }
 
   if (req.method === "GET" && ["/office.html", "/demo/index.html"].includes(url.pathname)) {
     const relative = url.pathname === "/office.html" ? "office.html" : "demo/index.html";
@@ -204,7 +210,16 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  if (url.pathname === "/api/agents/run") {
+    if (agentRunInProgress) {
+      send(res, 409, { error: "Tim AI sedang mengerjakan tugas lain. Tunggu sampai selesai." });
+      return;
+    }
+    agentRunInProgress = true;
+  }
+
   if (!API_KEY) {
+    if (url.pathname === "/api/agents/run") agentRunInProgress = false;
     send(res, 503, {
       error: "AI belum tersambung. Tambahkan GROQ_API_KEY sebagai Codespaces Secret. Jangan kirim API key lewat chat atau menyimpannya di Git."
     });
@@ -268,6 +283,8 @@ const server = http.createServer(async (req, res) => {
     });
   } catch (error) {
     send(res, 502, { error: error instanceof Error ? error.message : "Agent run failed." });
+  } finally {
+    if (url.pathname === "/api/agents/run") agentRunInProgress = false;
   }
 });
 
