@@ -16,6 +16,12 @@ main{max-width:1400px;margin:auto;padding:22px}.welcome{display:flex;justify-con
 .room{position:relative;border:1px solid #425a74;border-radius:12px;background:linear-gradient(145deg,#263c54,#1a2c42);padding:10px;min-width:0;box-shadow:inset 0 -5px 0 #0c1726;transition:.2s}
 .room:hover{border-color:var(--cyan);transform:translateY(-2px)}.room h4{margin:0 0 5px;font-size:12px}.room .sub{font-size:10px;color:#aabbd0}.room .people{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}
 .person{width:30px;height:30px;border-radius:10px;background:#d7e8f5;color:#142338;display:grid;place-items:center;font-size:15px;position:relative}.person:after{content:"";position:absolute;width:7px;height:7px;border:2px solid #18283e;border-radius:50%;right:-2px;bottom:-2px;background:var(--green)}.person.rest:after{background:var(--gold)}.person.idle:after{background:#92a2b6}
+.person.queued{animation:bob 1.5s ease-in-out infinite}.person.queued:after{background:#65b9ff}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.task-form{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;gap:8px;margin:10px 0 14px}
+.task-form input,.task-form select{width:100%;min-width:0;border:1px solid var(--line);background:#0f1b2c;color:var(--text);border-radius:9px;padding:9px;font:inherit}
+.task-list{display:grid;gap:8px}.task-card{background:#19283d;border:1px solid var(--line);border-radius:10px;padding:10px}.task-card header{position:static;background:none;border:0;padding:0;backdrop-filter:none}.task-card b{font-size:12px}.task-card small{color:var(--muted);font-size:10px}.task-card button{font-size:10px;padding:5px 8px}
+@media(max-width:600px){.task-form{grid-template-columns:1fr}.task-form button{width:100%}}
 .room.atlas{grid-column:1/3}.room.mecha{grid-column:3}.room.eco{grid-column:4}.room.fact{grid-column:1}.room.story{grid-column:2}.room.pixel{grid-column:3}.room.growth{grid-column:4}.room.content{grid-column:1/3}.room.meeting{grid-column:3}.room.cafe{grid-column:4}
 .room.cafe{background:linear-gradient(145deg,#4a3c32,#2b2b35)}.room.lounge{grid-column:1/3;background:linear-gradient(145deg,#3d3b54,#242c45)}
 .room.selected{outline:2px solid var(--cyan);outline-offset:1px}
@@ -66,20 +72,13 @@ button{border:1px solid var(--line);background:#1b2b42;color:var(--text);padding
 </div></aside>
 </div>
 <div class="bottom">
-<section class="panel"><div class="panel-head"><h3>📋 Papan pekerjaan</h3><span class="muted">Data DEMO</span></div>
-<div class="task"><b>Riset mekanisme benda sehari-hari</b><p>MECHAVISION · Tahap riset</p><div class="bar"><span style="width:65%"></span></div></div>
-<div class="task"><b>Verifikasi sumber episode</b><p>FACTFORGE · Pemeriksaan fakta</p><div class="bar"><span style="width:40%"></span></div></div>
-<div class="task"><b>Pengembangan seri dari katalog lama</b><p>CONTENTLAB · Pengembangan konsep</p><div class="bar"><span style="width:25%"></span></div></div>
-<div class="task"><b>Video final menunggu persetujuan pemilik</b><p>ATLAS · Tidak ada publikasi otomatis</p><div class="bar"><span style="width:90%"></span></div></div>
+<section class="panel"><div class="panel-head"><h3>📋 Papan pekerjaan</h3><span class="muted">Antrean lokal</span></div>
+<form class="task-form" id="taskForm"><input id="taskInput" maxlength="140" required placeholder="Tulis tugas untuk tim..."><select id="taskTeam" aria-label="Pilih tim"><option value="MECHAVISION">MECHAVISION</option><option value="ECOGENESIS">ECOGENESIS</option><option value="FACTFORGE">FACTFORGE</option><option value="STORYPULSE">STORYPULSE</option><option value="PIXELFORGE">PIXELFORGE</option><option value="GROWTHCORE">GROWTHCORE</option><option value="CONTENTLAB">CONTENTLAB</option><option value="ATLAS">ATLAS</option></select><button type="submit">+ Masukkan tugas</button></form>
+<div class="task-list" id="taskList"><div class="task-card"><b>Belum ada tugas yang dibuat di sesi ini.</b><br><small>Tugas baru akan disimpan di browser perangkat ini.</small></div></div>
 </section>
-<section class="panel"><div class="panel-head"><h3>🕘 Aktivitas terbaru</h3><span class="muted">Contoh simulasi</span></div><div class="activity">
-<div class="event"><span class="dot"></span><div><p>ATLAS membagikan brief ke tim riset.</p><small>09:15 · SIMULASI</small></div></div>
-<div class="event"><span class="dot"></span><div><p>FACTFORGE memeriksa referensi dan klaim.</p><small>09:22 · SIMULASI</small></div></div>
-<div class="event"><span class="dot"></span><div><p>STORYPULSE menyiapkan kerangka narasi.</p><small>09:40 · SIMULASI</small></div></div>
-<div class="event"><span class="dot"></span><div><p>Tim ECOGENESIS beristirahat di kantin.</p><small>10:05 · SIMULASI</small></div></div>
-</div></section>
+<section class="panel"><div class="panel-head"><h3>🕘 Aktivitas terbaru</h3><span class="muted">Log perangkat ini</span></div><div class="activity" id="activityList"><div class="event"><span class="dot"></span><div><p>Dashboard siap menerima penugasan.</p><small>SESI INI</small></div></div></div></section>
 </div>
-<div class="notice"><b>Catatan kejujuran data:</b> Dashboard ini adalah prototipe visual. Semua status, progres, dan riwayat di atas merupakan data DEMO. Dashboard belum terhubung ke agen AI, GitHub Actions, YouTube Studio, atau sistem tugas langsung. Setelah integrasi, status akan diambil dari aktivitas yang benar-benar tercatat; saat tidak ada proses, tim ditampilkan SIAGA. Persetujuan publikasi tetap wajib dari pemilik channel.</div>
+<div class="notice"><b>Batas integrasi saat ini:</b> Penugasan yang dibuat di sini hanya masuk antrean lokal pada browser/perangkat ini. Avatar bergerak sebagai indikator visual tugas yang menunggu, bukan bukti agen AI sedang bekerja. Belum ada backend atau koneksi ke agen AI, GitHub Actions, maupun YouTube Studio. Untuk eksekusi nyata, tahap berikutnya memerlukan backend dan konektor/worker. Persetujuan publikasi tetap wajib dari Bos.</div>
 </main>
 <script>
 const info={
@@ -97,7 +96,19 @@ LOUNGE:"Ruang santai — area sofa dan rehat agar ritme kerja tetap sehat."
 };
 function selectTeam(id){document.querySelectorAll("[data-team]").forEach(el=>el.classList.toggle("active",el.dataset.team===id));document.getElementById("roomInfo").textContent=info[id]||"Pilih ruangan."}
 document.querySelectorAll(".room,.team").forEach(el=>el.addEventListener("click",()=>selectTeam(el.dataset.team)));
+
+const TEAM_NAMES=["ATLAS","MECHAVISION","ECOGENESIS","FACTFORGE","STORYPULSE","PIXELFORGE","GROWTHCORE","CONTENTLAB"];
+const STORE_KEY="il-ai-studio-task-queue-v1";
+let queue=[];let logs=[];
+try{queue=JSON.parse(localStorage.getItem(STORE_KEY)||"[]");if(!Array.isArray(queue))queue=[];}catch(e){queue=[]}
+function saveQueue(){try{localStorage.setItem(STORE_KEY,JSON.stringify(queue));}catch(e){}}
+function addLog(message){logs.unshift({message,time:new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})});logs=logs.slice(0,8);renderLogs();}
+function renderLogs(){const el=document.getElementById("activityList");el.innerHTML=logs.length?logs.map(x=>'<div class="event"><span class="dot"></span><div><p></p><small></small></div></div>').join(""):'<div class="muted">Belum ada aktivitas.</div>';[...el.querySelectorAll(".event")].forEach((node,i)=>{node.querySelector("p").textContent=logs[i].message;node.querySelector("small").textContent=logs[i].time+" · ANTREAN LOKAL";});}
+function renderQueue(){const el=document.getElementById("taskList");el.innerHTML="";if(!queue.length){el.innerHTML='<div class="task-card"><b>Belum ada tugas yang dibuat.</b><br><small>Tulis tugas dan pilih tim di atas.</small></div>';}queue.forEach((task,i)=>{const card=document.createElement("div");card.className="task-card";const head=document.createElement("header");const b=document.createElement("b");b.textContent=task.title;const small=document.createElement("small");small.textContent=task.team+" · "+task.status;head.append(b,small);const btn=document.createElement("button");btn.textContent="Tandai selesai";btn.disabled=task.status==="Selesai";btn.addEventListener("click",()=>{queue[i].status="Selesai";saveQueue();addLog(task.team+" menandai tugas selesai: "+task.title);renderQueue();});card.append(head,btn);el.append(card);});const pending=queue.filter(t=>t.status==="Menunggu eksekusi").length;document.getElementById("activeCount").textContent=String(pending).padStart(2,"0");}
+function updateTeamMarkers(){document.querySelectorAll(".room[data-team]").forEach(room=>{const team=room.dataset.team;const waiting=queue.some(t=>t.team===team&&t.status==="Menunggu eksekusi");room.querySelectorAll(".person").forEach(p=>p.classList.toggle("queued",waiting));});}
+document.getElementById("taskForm").addEventListener("submit",e=>{e.preventDefault();const input=document.getElementById("taskInput");const team=document.getElementById("taskTeam").value;const title=input.value.trim();if(!title)return;queue.unshift({title,team,status:"Menunggu eksekusi",createdAt:new Date().toISOString()});saveQueue();addLog("Tugas baru masuk antrean "+team+": "+title);input.value="";renderQueue();updateTeamMarkers();});
 document.getElementById("allBtn").addEventListener("click",()=>{document.querySelectorAll("[data-team]").forEach(el=>el.classList.remove("active"));document.getElementById("roomInfo").textContent="Semua ruangan ditampilkan. Pilih ruangan atau tim untuk melihat keterangannya."});
-document.getElementById("resetBtn").addEventListener("click",()=>{document.querySelectorAll("[data-team]").forEach(el=>el.classList.remove("active"));document.getElementById("roomInfo").textContent="Tampilan direset. Semua status yang terlihat masih data DEMO.";});
+document.getElementById("resetBtn").addEventListener("click",()=>{document.querySelectorAll("[data-team]").forEach(el=>el.classList.remove("active"));document.getElementById("roomInfo").textContent="Tampilan direset. Antrean tugas lokal tidak dihapus.";});
+renderQueue();updateTeamMarkers();
 </script>
 </body></html>
