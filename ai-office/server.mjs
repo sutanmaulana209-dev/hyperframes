@@ -1,4 +1,4 @@
-import http from "node:http";
+import http from "node:http";\nimport { readFile } from "node:fs/promises";
 
 const PORT = Number(process.env.AI_OFFICE_PORT || 8787);
 const API_KEY = process.env.GROQ_API_KEY || process.env.OPENAI_API_KEY || "";
@@ -41,7 +41,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (req.method === "GET" && req.url === "/health") {
+  if (req.method === "GET" && (req.url === "/" || req.url === "/agents.html")) {\n    try {\n      const html = await readFile(new URL("./agents.html", import.meta.url));\n      res.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(html);\n    } catch { send(res, 500, { error: "agents.html not found" }); }\n    return;\n  }\n\n  if (req.method === "GET" && req.url === "/health") {
     send(res, 200, { ok: true, provider: API_URL.includes("groq") ? "groq" : "openai-compatible", configured: Boolean(API_KEY), model: MODEL, agents: agents.map(({id,name}) => ({id,name})) });
     return;
   }
