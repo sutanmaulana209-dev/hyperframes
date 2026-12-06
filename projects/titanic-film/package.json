@@ -5,8 +5,8 @@
   "scripts": {
     "check": "hyperframes check --json",
     "preview": "hyperframes preview",
-    "render": "hyperframes render",
-    "render-preview": "hyperframes render --start 0 --end 20"
+    "render": "hyperframes render --quality looks -o out.mp4",
+    "render-preview": "hyperframes render --quality draft --start 0 --end 20 -o preview.mp4"
   },
   "devDependencies": {
     "hyperframes": "latest"
