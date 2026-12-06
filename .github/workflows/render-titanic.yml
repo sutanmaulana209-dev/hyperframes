@@ -1,0 +1,58 @@
+name: Render Titanic Film
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "projects/titanic-film/**"
+      - ".github/workflows/render-titanic.yml"
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: titanic-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Render Titanic MP4
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: projects/titanic-film
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: projects/titanic-film/package.json
+
+      - name: Install video renderer
+        run: npm install --no-audit --no-fund
+
+      - name: Validate Titanic composition
+        run: npx hyperframes check --json
+
+      - name: Render MP4
+        run: npx hyperframes render --quality looks -o titanic-film.mp4
+
+      - name: Verify MP4 output
+        run: |
+          test -s titanic-film.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 titanic-film.mp4
+
+      - name: Upload finished video
+        uses: actions/upload-artifact@v4
+        with:
+          name: titanic-film-mp4
+          path: projects/titanic-film/titanic-film.mp4
+          if-no-files-found: error
+          retention-days: 14
