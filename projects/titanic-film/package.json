@@ -1,0 +1,14 @@
+{
+  "name": "titanic-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "hyperframes check --json",
+    "preview": "hyperframes preview",
+    "render": "hyperframes render",
+    "render-preview": "hyperframes render --start 0 --end 20"
+  },
+  "devDependencies": {
+    "hyperframes": "latest"
+  }
+}
