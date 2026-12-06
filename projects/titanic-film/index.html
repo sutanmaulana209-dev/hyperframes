@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TITANIC — Kisah Kapal yang Menantang Samudra</title>
+  <style>
+    :root{--sea:#183747;--deep:#102630;--sky:#aebdc1;--brass:#c49a55;--ink:#17252b;--foam:#e8e9e4;--ice:#d9e5e7}
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--deep);color:var(--foam)}
+    #root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--sea);font-family:Inter,Arial,sans-serif}
+    .scene{position:absolute;inset:0;overflow:hidden;background:var(--sea)}
+    .scene-inner{position:absolute;inset:0;opacity:0;overflow:hidden}
+    .sky{position:absolute;inset:0 0 36% 0;background:linear-gradient(180deg,#82969d 0%,#aebdc1 62%,#c6c8bd 100%)}
+    .sea{position:absolute;left:0;right:0;bottom:0;height:43%;background:linear-gradient(180deg,#315666 0%,#183747 70%,#102630 100%)}
+    .horizon{position:absolute;left:0;right:0;top:57%;height:2px;background:rgba(232,233,228,.25)}
+    .grain{position:absolute;inset:0;opacity:.08;background-image:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.16) 4px,transparent 5px)}
+    .copy{position:absolute;left:126px;top:132px;width:690px;z-index:5}
+    .kicker{font:700 22px Inter,Arial,sans-serif;letter-spacing:5px;text-transform:uppercase;color:var(--brass);margin-bottom:26px}
+    .title{font:700 82px/1.02 'Playfair Display',Georgia,serif;letter-spacing:-2px;margin:0 0 26px;color:#f0eee5;max-width:760px}
+    .bodyline{font:400 31px/1.35 Inter,Arial,sans-serif;color:#e2e7e4;max-width:680px;margin:0 0 18px}
+    .date{font:700 24px Inter,Arial,sans-serif;letter-spacing:2px;color:var(--brass);margin-top:34px}
+    .art{position:absolute;right:70px;bottom:70px;width:1060px;height:760px;z-index:2}
+    .art svg{width:100%;height:100%;overflow:visible}
+    .ship{fill:#18272d;stroke:#0d1b21;stroke-width:5}
+    .deck{fill:#e8e9e4;stroke:#283c43;stroke-width:4}
+    .funnel{fill:#c49a55;stroke:#283c43;stroke-width:4}
+    .smoke{fill:none;stroke:rgba(238,239,232,.45);stroke-width:20;stroke-linecap:round}
+    .waterline{fill:none;stroke:rgba(225,235,235,.35);stroke-width:5}
+    .iceberg{fill:#dce8e8;stroke:#9eb6bd;stroke-width:5}
+    .small-label{font:700 20px Inter,Arial,sans-serif;letter-spacing:3px;fill:#f1eee4}
+    .chapter{position:absolute;right:110px;top:92px;font:700 20px Inter,Arial,sans-serif;letter-spacing:4px;color:rgba(240,238,229,.75);z-index:6}
+    .scene-no{position:absolute;left:126px;bottom:74px;font:700 18px Inter,Arial,sans-serif;letter-spacing:4px;color:rgba(240,238,229,.55);z-index:6}
+    .accent-rule{width:92px;height:5px;background:var(--brass);margin:0 0 30px}
+    .scene-dark .sky{background:linear-gradient(180deg,#182d39,#29424c 65%,#526b72)}
+    .scene-dark .sea{background:linear-gradient(180deg,#1c3b4b,#0b1e29)}
+    .scene-light .sky{background:linear-gradient(180deg,#bdc8c5,#e0d7c3)}
+    .scene-light .sea{background:linear-gradient(180deg,#557989,#234a5b)}
+    .scene-dark .title{color:#f2eee3}
+    .scene-dark .bodyline{color:#d6dfdc}
+    .scene-dark .chapter{color:#d9e2df}
+    .scene-dark .kicker{color:#d7b476}
+    .scene-dark .date{color:#d7b476}
+    .muted{opacity:.7}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="600" data-width="1920" data-height="1080">
+  <section id="s01" class="scene clip scene-light" data-start="0" data-duration="60" data-track-index="0">
+    <div class="sky"></div><div class="sea"></div><div class="horizon"></div>
+    <div class="scene-inner" id="s01-inner">
+      <div class="copy"><div class="kicker">Belfast · Awal abad ke-20</div><div class="accent-rule"></div><h1 class="title">Lahirnya sang raksasa</h1><p class="bodyline" id="s01-a">Di galangan kapal Harland and Wolff, sebuah kapal besar mulai dibangun.</p><p class="bodyline" id="s01-b">Ribuan pekerja menyatukan baja, mesin, dan impian manusia.</p><p class="bodyline" id="s01-c">Namanya: RMS Titanic.</p><div class="date">1909 — 1911</div></div>
+      <div class="chapter">01 / PEMBANGUNAN</div>
+      <div class="art"><svg viewBox="0 0 1000 700" aria-label="Ilustrasi galangan kapal Titanic"><path d="M90 545 L840 545 L900 600 L140 600Z" fill="#31454a"/><path d="M170 520 L780 520 L880 570 L250 570Z" class="ship"/><path d="M250 500 L710 500 L780 520 L170 520Z" class="deck"/><path d="M370 430 L650 430 L710 500 L250 500Z" class="deck"/><path d="M450 365 L590 365 L650 430 L370 430Z" class="deck"/><path d="M520 270 L530 270 L530 365 L520 365Z" stroke="#263c43" stroke-width="10"/><path d="M520 270 L250 80 M520 270 L810 80 M520 270 L520 30" stroke="#31454a" stroke-width="12" fill="none"/><path d="M250 80 L250 545 M810 80 L810 545 M520 30 L520 545" stroke="#31454a" stroke-width="10" fill="none"/><path d="M250 80 L520 30 L810 80" stroke="#31454a" stroke-width="12" fill="none"/><text x="300" y="650" class="small-label">HARLAND AND WOLFF · BELFAST</text></svg></div>
+      <div class="scene-no">SEBUAH AMBISI BESAR</div>
+    </div>
+  </section>
+
+  <section id="s02" class="scene clip" data-start="60" data-duration="60" data-track-index="0">
+    <div class="sky"></div><div class="sea"></div><div class="horizon"></div>
+    <div class="scene-inner" id="s02-inner">
+      <div class="copy"><div class="kicker">31 Mei 1911</div><div class="accent-rule"></div><h1 class="title">Raksasa menyentuh air</h1><p class="bodyline" id="s02-a">Ribuan orang menyaksikan lambung Titanic meluncur ke air.</p><p class="bodyline" id="s02-b">Peluncuran itu menjadi perayaan kemampuan industri pada zamannya.</p><p class="bodyline" id="s02-c">Namun perjalanan sesungguhnya masih menunggu.</p><div class="date">BELFAST, IRLANDIA UTARA</div></div>
+      <div class="chapter">02 / PELUNCURAN</div>
+      <div class="art"><svg viewBox="0 0 1000 700" aria-label="Kapal Titanic diluncurkan"><path d="M80 530 Q300 510 500 530 T930 530 L930 700 L80 700Z" fill="#315b6b"/><path d="M100 535 L830 535 L910 585 L190 585Z" class="ship"/><path d="M240 495 L730 495 L830 535 L100 535Z" class="deck"/><path d="M350 420 L680 420 L730 495 L240 495Z" class="deck"/><path d="M420 350 L640 350 L680 420 L350 420Z" class="deck"/><g><path d="M430 260h48v90h-48z" class="funnel"/><path d="M510 250h48v100h-48z" class="funnel"/><path d="M590 250h48v100h-48z" class="funnel"/><path d="M670 260h48v90h-48z" class="funnel"/></g><path d="M120 620 Q260 590 400 620 T680 620 T940 620" class="waterline"/><path d="M100 645 Q250 615 400 645 T700 645 T940 645" class="waterline"/><text x="270" y="680" class="small-label">31 MAY 1911</text></svg></div>
+      <div class="scene-no">HARI YANG DIRAYAKAN</div>
+    </div>
+  </section>
+
+  <section id="s03" class="scene clip scene-light" data-start="120" data-duration="60" data-track-index="0">
+    <div class="sky"></div><div class="sea"></div><div class="horizon"></div>
+    <div class="scene-inner" id="s03-inner">
+      <div class="copy"><div class="kicker">10 April 1912</div><div class="accent-rule"></div><h1 class="title">Pelayaran perdana</h1><p class="bodyline" id="s03-a">Titanic meninggalkan Southampton menuju New York.</p><p class="bodyline" id="s03-b">Kapal singgah di Cherbourg, lalu Queenstown—kini Cobh.</p><p class="bodyline" id="s03-c">Di geladak, para penumpang memulai perjalanan dengan harapan.</p><div class="date">SOUTHAMPTON → NEW YORK</div></div>
+      <div class="chapter">03 / PELAYARAN PERDANA</div>
+      <div class="art"><svg viewBox="0 0 1000 700" aria-label="Titanic berlayar di samudra"><path d="M90 520 L830 520 L930 580 L190 580Z" class="ship"/><path d="M240 485 L740 485 L830 520 L90 520Z" class="deck"/><path d="M330 410 L690 410 L740 485 L240 485Z" class="deck"/><path d="M410 340 L650 340 L690 410 L330 410Z" class="deck"/><g><path d="M400 245h48v95h-48z" class="funnel"/><path d="M480 235h48v105h-48z" class="funnel"/><path d="M560 235h48v105h-48z" class="funnel"/><path d="M640 245h48v95h-48z" class="funnel"/></g><path d="M420 230 Q380 170 430 130 M500 220 Q460 150 520 100 M580 220 Q560 160 620 125" class="smoke"/><path d="M80 610 Q220 575 360 610 T640 610 T920 610 M80 655 Q220 620 360 655 T640 655 T920 655" class="waterline"/><path d="M120 140 Q240 100 360 140 M660 170 Q790 130 920 170" stroke="#eef0e8" stroke-width="5" fill="none" opacity=".6"/></svg></div>
+      <div class="scene-no">MENUJU SEBERANG ATLANTIK</div>
+    </div>
+  </section>
+
+  <section id="s04" class="scene clip scene-light" data-start="180" data-duration="60" data-track-index="0">
+    <div class="sky"></div><div class="sea"></div><div class="horizon"></div>
+    <div class="scene-inner" id="s04-inner">
+      <div class="copy"><div class="kicker">Kehidupan di atas kapal</div><div class="accent-rule"></div><h1 class="title">Dua dunia dalam satu kapal</h1><p class="bodyline" id="s04-a">Kemewahan kelas satu berdampingan dengan ruang sederhana kelas tiga.</p><p class="bodyline" id="s04-b">Awak kapal bekerja tanpa henti di balik pengalaman para penumpang.</p><p class="bodyline" id="s04-c">Setiap orang membawa cerita dan tujuan masing-masing.</p><div class="date">RIBUAN KEHIDUPAN · SATU KAPAL</div></div>
+      <div class="chapter">04 / KEHIDUPAN DI KAPAL</div>
+      <div class="art"><svg viewBox="0 0 1000 700" aria-label="Ilustrasi ruang kapal"><path d="M160 150 L840 150 L840 570 L160 570Z" fill="#d7d4c8" stroke="#354950" stroke-width="12"/><path d="M500 150V570" stroke="#354950" stroke-width="10"/><path d="M200 220H460V500H200Z" fill="#b4c2c0" stroke="#354950" stroke-width="10"/><path d="M540 220H800V500H540Z" fill="#8ea7aa" stroke="#354950" stroke-width="10"/><path d="M230 270H430V440H230Z" fill="#e8e9e4"/><path d="M570 270H770V440H570Z" fill="#e8e9e4"/><path d="M250 470h160 M590 470h160" stroke="#354950" stroke-width="14"/><text x="255" y="540" class="small-label" fill="#17252b">KELAS SATU</text><text x="600" y="540" class="small-label" fill="#17252b">KELAS TIGA</text></svg></div>
+      <div class="scene-no">BERAGAM NASIB, SATU TUJUAN</div>
+    </div>
+  </section>
+
+  <section id="s05" class="scene clip scene-dark" data-start="240" data-duration="60" data-track-index="0">
+    <div class="sky"></div><div class="sea"></div><div class="horizon"></div>
+    <div class="scene-inner" id="s05-inner">
+      <div class="copy"><div class="kicker">14 April 1912</div><div class="accent-rule"></div><h1 class="title">Peringatan di laut utara</h1><p class="bodyline" id="s05-a">Pesan tentang gunung es diterima dari kapal-kapal lain.</p><p class="bodyline" id="s05-b">Laut malam tampak tenang, tetapi suhu terus menurun.</p><p class="bodyline" id="s05-c">Di depan, bahaya tersembunyi di kegelapan Atlantik.</p><div class="date">MALAM DI ATLANTIK UTARA</div></div>
+      <div class="chapter">05 / PERINGATAN</div>
+      <div class="art"><svg viewBox="0 0 1000 700" aria-label="Gunung es di laut malam"><path d="M80 530 L920 530 L920 700 L80 700Z" fill="#0d2631"/><path d="M350 530 L500 220 L610 340 L680 270 L830 530Z" class="iceberg"/><path d="M500 220 L545 360 L610 340Z" fill="#f2f5f1"/><path d="M80 580 Q240 550 400 580 T720 580 T920 580 M80 635 Q240 605 400 635 T720 635 T920 635" class="waterline"/><circle cx="790" cy="120" r="52" fill="#e3e2d5" opacity=".75"/><path d="M120 150H330" stroke="#c49a55" stroke-width="5" stroke-dasharray="12 16"/><text x="120" y="120" class="small-label">ICE WARNINGS</text></svg></div>
+      <div class="scene-no">KETENANGAN YANG MENIPU</div>
+    </div>
+  </section>
+
+  <section id="s06" class="scene clip scene-dark" data-start="300" data-duration="60" data-track-index="0">
+    <div class="sky"></div><div class="sea"></div><div class="horizon"></div>
+    <div class="scene-inner" id="s06-inner">
+      <div class="copy"><div class="kicker">23:40 · 14 April 1912</div><div class="accent-rule"></div><h1 class="title">Benturan di kegelapan</h1><p class="bodyline" id="s06-a">Titanic bersinggungan dengan gunung es di Samudra Atlantik.</p><p class="bodyline" id="s06-b">Air mulai memasuki beberapa kompartemen kedap air.</p><p class="bodyline" id="s06-c">Perjalanan yang tampak biasa berubah menjadi keadaan darurat.</p><div class="date">ATLANTIK UTARA</div></div>
+      <div class="chapter">06 / TABRAKAN</div>
+      <div class="art"><svg viewBox="0 0 1000 700" aria-label="Siluet Titanic dan gunung es"><path d="M80 530 L680 530 L770 580 L170 580Z" class="ship"/><path d="M180 490 L610 490 L680 530 L80 530Z" class="deck"/><path d="M280 420 L570 420 L610 490 L180 490Z" class="deck"/><g><path d="M300 340h42v80h-42z" class="funnel"/><path d="M370 330h42v90h-42z" class="funnel"/><path d="M440 330h42v90h-42z" class="funnel"/><path d="M510 340h42v80h-42z" class="funnel"/></g><path d="M730 530 L820 260 L900 355 L950 310 L990 530Z" class="iceberg"/><path d="M80 620 Q240 590 400 620 T720 620 T980 620" class="waterline"/><path d="M690 460L735 485" stroke="#c49a55" stroke-width="7" stroke-dasharray="10 10"/></svg></div>
+      <div class="scene-no">SEBUAH MALAM YANG BERUBAH</div>
+    </div>
+  </section>
+
+  <section id="s07" class="scene clip scene-dark" data-start="360" data-duration="60" data-track-index="0">
+    <div class="sky"></div><div class="sea"></div><div class="horizon"></div>
+    <div class="scene-inner" id="s07-inner">
+      <div class="copy"><div class="kicker">Keadaan darurat</div><div class="accent-rule"></div><h1 class="title">Sekoci diturunkan</h1><p class="bodyline" id="s07-a">Awak kapal menyiapkan sekoci dan membantu penumpang naik.</p><p class="bodyline" id="s07-b">Kapasitas sekoci tidak cukup untuk semua orang di kapal.</p><p class="bodyline" id="s07-c">Di tengah kebingungan, keputusan harus dibuat dengan cepat.</p><div class="date">MALAM 14 APRIL 1912</div></div>
+      <div class="chapter">07 / EVAKUASI</div>
+      <div class="art"><svg viewBox="0 0 1000 700" aria-label="Sekoci di laut"><path d="M60 530 Q250 500 440 530 T820 530 T980 530 L980 700 L60 700Z" fill="#102630"/><path d="M200 440 L690 440 L620 520 L280 520Z" fill="#a9783e" stroke="#e6d7b9" stroke-width="8"/><path d="M270 435V300 M400 435V300 M530 435V300 M640 435V300" stroke="#e8e9e4" stroke-width="8"/><path d="M270 300H640" stroke="#e8e9e4" stroke-width="8"/><path d="M80 590 Q250 560 420 590 T760 590 T980 590 M80 650 Q250 620 420 650 T760 650 T980 650" class="waterline"/><circle cx="370" cy="390" r="18" fill="#17252b"/><circle cx="450" cy="390" r="18" fill="#17252b"/><circle cx="530" cy="390" r="18" fill="#17252b"/></svg></div>
+      <div class="scene-no">MENCARI JALAN SELAMAT</div>
+    </div>
+  </section>
+
+  <section id="s08" class="scene clip scene-dark" data-start="420" data-duration="60" data-track-index="0">
+    <div class="sky"></div><div class="sea"></div><div class="horizon"></div>
+    <div class="scene-inner" id="s08-inner">
+      <div class="copy"><div class="kicker">15 April 1912 · dini hari</div><div class="accent-rule"></div><h1 class="title">Titanic tenggelam</h1><p class="bodyline" id="s08-a">Air terus memenuhi bagian dalam kapal.</p><p class="bodyline" id="s08-b">Titanic akhirnya menghilang ke dalam laut Atlantik yang dingin.</p><p class="bodyline" id="s08-c">Ribuan keluarga menunggu kabar yang tak pernah mereka inginkan.</p><div class="date">LAUT ATLANTIK UTARA</div></div>
+      <div class="chapter">08 / TENGGELAM</div>
+      <div class="art"><svg viewBox="0 0 1000 700" aria-label="Siluet kapal yang tenggelam"><path d="M80 530 L920 530 L920 700 L80 700Z" fill="#0b1c25"/><path d="M180 430 L770 430 L860 500 L260 500Z" class="ship" transform="rotate(13 500 465)"/><path d="M310 390 L700 390 L770 430 L180 430Z" class="deck" transform="rotate(13 500 410)"/><path d="M430 330h38v70h-38z M500 320h38v70h-38z M570 320h38v70h-38z M640 330h38v70h-38z" class="funnel"/><path d="M80 570 Q260 540 440 570 T800 570 T980 570 M80 630 Q260 600 440 630 T800 630 T980 630" class="waterline"/><path d="M180 490 L180 530 M240 505 L240 540" stroke="#e8e9e4" stroke-width="5" opacity=".35"/></svg></div>
+      <div class="scene-no">KENANGAN YANG TERTINGGAL</div>
+    </div>
+  </section>
+
+  <section id="s09" class="scene clip scene-light" data-start="480" data-duration="60" data-track-index="0">
+    <div class="sky"></div><div class="sea"></div><div class="horizon"></div>
+    <div class="scene-inner" id="s09-inner">
+      <div class="copy"><div class="kicker">15 April 1912</div><div class="accent-rule"></div><h1 class="title">Pertolongan datang</h1><p class="bodyline" id="s09-a">RMS Carpathia bergerak menuju lokasi setelah menerima panggilan darurat.</p><p class="bodyline" id="s09-b">Para penyintas dibawa ke kapal penyelamat.</p><p class="bodyline" id="s09-c">Di tengah duka, operasi penyelamatan memberi harapan.</p><div class="date">RMS CARPATHIA</div></div>
+      <div class="chapter">09 / PENYELAMATAN</div>
+      <div class="art"><svg viewBox="0 0 1000 700" aria-label="Kapal Carpathia menyelamatkan penumpang"><path d="M90 520 L830 520 L920 575 L180 575Z" class="ship"/><path d="M220 480 L740 480 L830 520 L90 520Z" class="deck"/><path d="M340 400 L680 400 L740 480 L220 480Z" class="deck"/><path d="M470 310h52v90h-52z" class="funnel"/><path d="M500 280 Q470 220 520 180" class="smoke"/><path d="M100 620 Q260 590 420 620 T740 620 T950 620" class="waterline"/><path d="M780 300 L780 460 M740 380H820" stroke="#c49a55" stroke-width="9"/><circle cx="780" cy="275" r="35" fill="#c49a55"/></svg></div>
+      <div class="scene-no">MENGANGKAT PARA PENYINTAS</div>
+    </div>
+  </section>
+
+  <section id="s10" class="scene clip scene-light" data-start="540" data-duration="60" data-track-index="0">
+    <div class="sky"></div><div class="sea"></div><div class="horizon"></div>
+    <div class="scene-inner" id="s10-inner">
+      <div class="copy"><div class="kicker">Warisan sejarah</div><div class="accent-rule"></div><h1 class="title">Pelajaran yang tak boleh hilang</h1><p class="bodyline" id="s10-a">Tragedi Titanic mendorong perubahan penting dalam keselamatan pelayaran.</p><p class="bodyline" id="s10-b">Aturan sekoci, komunikasi, dan pengawasan es menjadi perhatian dunia.</p><p class="bodyline" id="s10-c">Titanic dikenang bukan hanya sebagai kapal, tetapi sebagai pelajaran bagi umat manusia.</p><div class="date">TITANIC · 1912 — SELAMANYA DIKENANG</div></div>
+      <div class="chapter">10 / WARISAN</div>
+      <div class="art"><svg viewBox="0 0 1000 700" aria-label="Monumen peringatan Titanic"><path d="M500 120 L590 280 L560 280 L560 510 L440 510 L440 280 L410 280Z" fill="#d8d4c8" stroke="#42565b" stroke-width="8"/><path d="M390 510H610V560H390Z" fill="#42565b"/><path d="M340 560H660V600H340Z" fill="#273d45"/><path d="M180 620 Q340 590 500 620 T820 620" class="waterline"/><circle cx="500" cy="180" r="35" fill="#c49a55"/><path d="M500 70V20 M450 100L420 70 M550 100L580 70" stroke="#c49a55" stroke-width="8"/></svg></div>
+      <div class="scene-no">MENGENANG, BELAJAR, MENJAGA</div>
+    </div>
+  </section>
+  <div class="grain"></div>
+</div>
+<script>
+  const tl = gsap.timeline({paused:true});
+  const starts = [0,60,120,180,240,300,360,420,480,540];
+  const ids = ["s01","s02","s03","s04","s05","s06","s07","s08","s09","s10"];
+  ids.forEach((id,i)=>{
+    const t=starts[i];
+    tl.fromTo("#"+id+"-inner",{opacity:0,scale:1.035},{opacity:1,scale:1,duration:1.25,ease:"power3.out"},t);
+    tl.fromTo("#"+id+" .copy",{x:-34,opacity:0},{x:0,opacity:1,duration:1.1,ease:"power4.out"},t+0.45);
+    tl.fromTo("#"+id+" .art",{x:70,scale:0.97,opacity:0},{x:0,scale:1,opacity:1,duration:1.5,ease:"power3.out"},t+0.2);
+    ["a","b","c"].forEach((letter,j)=>{
+      tl.fromTo("#"+id+"-"+letter,{y:18,opacity:0},{y:0,opacity:1,duration:0.65,ease:"power3.out"},t+13+j*14);
+    });
+    if(i<9){
+      tl.to("#"+id+"-inner",{opacity:0,duration:0.8,ease:"power2.in"},t+58.8);
+    }
+  });
+  window.__timelines = window.__timelines || {};
+  window.__timelines.main = tl;
+</script>
+</body>
+</html>
